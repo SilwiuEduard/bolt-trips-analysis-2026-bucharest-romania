@@ -1,0 +1,4 @@
+order_reference,order_created_datetime,order_status,order_price_net_earnings,ride_distance_km,ride_duration_minutes,pickup_duration_minutes,viteza_medie_kmh,diagnostic_problema
+MzI1LTI3MDkzMTE4NjUtMzY3NTQ4MzM4Mg,2026-09-30 00:10:07,finished,,,1.55,1.22,,Cursa finalizata pe 0 lei sau minus
+MzI1LTI3MTMzNjYzODQtMzY4MzYwNjY1Mw,2026-10-02 21:24:50,finished,,,1.75,8.75,,Cursa finalizata pe 0 lei sau minus
+MzI1LTI2ODkxNzg1NjUtMzYzNTAxMTAxNg,2026-09-15 21:13:25,finished,,0.01,3.68,3.83,0.2,Cursa finalizata pe 0 lei sau minus
