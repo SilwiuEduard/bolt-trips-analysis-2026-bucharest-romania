@@ -101,8 +101,17 @@ class BoltFleetClient:
             if resp.status_code in (429, 500, 502, 503, 504):
                 time.sleep(2 ** attempt)
                 continue
+            if resp.status_code != 200:
+                raise RuntimeError(f"Cerere esuata: {method} {path} -> HTTP {resp.status_code}: {resp.text[:300]}")
 
-            payload = resp.json()
+            try:
+                payload = resp.json()
+            except ValueError:
+                raise RuntimeError(f"Raspuns invalid (non-JSON) de la {path}: {resp.text[:300]}")
+
+            # Bolt raspunde cu HTTP 200 si cod intern != 0 la erorile logice (ex: parametri invalizi)
+            if payload.get("code", 0) != 0:
+                raise RuntimeError(f"Eroare API Bolt la {path} (cod {payload.get('code')} - {payload.get('message')})")
             return payload
         raise RuntimeError(f"Cerere esuata: {method} {path}")
 
@@ -234,6 +243,10 @@ def extract_for_period(client: BoltFleetClient, company_ids: list[int], start: d
             for v in client.get_vehicles(cidx, s_ts, e_ts):
                 vehicles_by_key[v.get("uuid") or id(v)] = v
 
+    # O saptamana fara curse poate fi legitima (concediu), deci doar avertizam, nu oprim rularea
+    if not orders_raw:
+        log.warning("0 comenzi gasite intre %s si %s.", start.date(), end.date())
+
     return orders_raw, logs_raw, drivers_by_key, vehicles_by_key
 
 
@@ -243,22 +256,26 @@ def upload_to_azure_bronze(local_file_path: Path, blob_name: str) -> None:
     container_name = "bronze"
 
     if not connect_str:
+        # In GitHub Actions lipsa conexiunii e eroare (altfel jobul iese verde cu Bronze gol); local doar sarim upload-ul
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            raise SystemExit("AZURE_STORAGE_CONNECTION_STRING lipseste in GitHub Actions. Verifica secretul repo-ului.")
         print("⚠️ Variabila AZURE_STORAGE_CONNECTION_STRING nu a fost gasita. Skip upload cloud.")
         return
 
     if not local_file_path.exists():
         return
 
-    try:
-        blob_service_client = BlobServiceClient.from_connection_string(connect_str)
-        blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
+    blob_service_client = BlobServiceClient.from_connection_string(connect_str)
+    blob_client = blob_service_client.get_blob_client(container=container_name, blob=blob_name)
 
-        print(f"[INFO] Se incarca {blob_name} in Azure Container '{container_name}'...")
+    print(f"[INFO] Se incarca {blob_name} in Azure Container '{container_name}'...")
+    try:
         with open(local_file_path, "rb") as data:
             blob_client.upload_blob(data, overwrite=True)
-        print(f"[OK] Incarcat cu succes in Azure: {blob_name}")
     except Exception as e:
-        print(f"[ERROR] Eroare la incarcarea in Azure: {e}")
+        # Ridicam eroarea mai departe: un upload esuat trebuie sa faca jobul rosu
+        raise RuntimeError(f"Eroare la incarcarea in Azure ({blob_name}): {e}") from e
+    print(f"[OK] Incarcat cu succes in Azure: {blob_name}")
 
         
 def main() -> None:

@@ -53,7 +53,7 @@ An applied Data Analytics project based on my real-world activity as a licensed 
 
 ---
 
-### 📈 Key Data Insights & Findings analyzing operational records from `25.02.2026 to 06.06.2026`:
+### 📈 Key Data Insights & Findings analyzing operational records from `25.02.2026 to present`:
 
 #### 1. Speed Profile & Traffic Bottlenecks (Q1, Q2, Q3)
 
@@ -78,6 +78,14 @@ An applied Data Analytics project based on my real-world activity as a licensed 
 
 - **Operational Evolution:** Macro analysis highlights the transition from the debut phase (week of Mar-02), where I worked an inefficient maximum of **48.0 hours** to generate **2,286.9 LEI** (**47.6 LEI / hour**), to the maturity phase (week of May-25), yielding a record **2,460.6 LEI** in just **30.7 online hours** (**80.2 LEI / hour**).
 
+#### 5. Additional Reports (Q13, Q18, Q19, Q20, Q21)
+
+- **Cancellations & Payment Anomalies (Q13):** Isolates the link between ride status and money: cancellation and no-show fees collected, finished rides paid 0 LEI, and rejected rides that generated earnings.
+- **Data Quality Control (Q18):** Flags suspicious records for manual review: finished rides with 0 LEI, zero distance or zero duration, unrealistic speeds above 140 km/h and rides longer than 3 hours.
+- **Weekly Price per Km Efficiency (Q19):** Weekly share of finished rides below **2.5** and **3.0 LEI / km**, plus the average and aggregated LEI / km for each week.
+- **Daily Cash Z-Report (Q20):** Daily cash collected from passengers (ride price + booking fee + tolls - in-app and rounding discounts), with every calendar day listed, including days off (0.00).
+- **Weekly Cash Z-Report (Q21):** The same cash formula aggregated Monday - Sunday, with labeled intervals (e.g. 29.09 - 04.10).
+
 ---
 
 ### ⚡ Synthesized Operational Strategy (Act)
@@ -92,7 +100,7 @@ An applied Data Analytics project based on my real-world activity as a licensed 
 
 ### 📂 Repository Structure
 
-- `/.github/workflows/` - GitHub Actions CI/CD pipeline (`weekly_extraction.yml`).
+- `/.github/workflows/` - GitHub Actions CI/CD pipeline (`weekly_extraction_bolt_v3.yml`).
 - `/python/` - Production extraction script (`bolt_fleet_extractor.py`).
 - `/data/` - Local ingestion root (Contains `data_bronze/` local folder, ignored in Git for privacy).
 - `/sql/` - BigQuery SQL transformation scripts and analytical query exports.
@@ -148,7 +156,7 @@ Este un proiect de Data Analytics aplicat, bazat pe activitatea mea reala ca sof
 
 ---
 
-### 📈 Rezultate si Insights Cheie Analizand datele operationale din perioada `25.02.2026 - 06.06.2026`:
+### 📈 Rezultate si Insights Cheie Analizand datele operationale din perioada `25.02.2026 - prezent`:
 
 #### 1. Profilul Vitezei si Blocajele din Trafic (Q1, Q2, Q3)
 
@@ -173,6 +181,14 @@ Este un proiect de Data Analytics aplicat, bazat pe activitatea mea reala ca sof
 
 - **Evolutia operationala:** Analiza macro arata tranzitia de la faza de debut (saptamana 02-Mar), unde am lucrat un maxim ineficient de **48.0 ore** pentru **2,286.9 LEI** (**47.6 LEI / ora**), la faza de maturitate (saptamana 25-May), unde am realizat un record de **2,460.6 LEI** in doar **30.7 ore online**, ridicand randamentul la **80.2 LEI / ora**.
 
+#### 5. Rapoarte Suplimentare (Q13, Q18, Q19, Q20, Q21)
+
+- **Anulari si Anomalii de Plata (Q13):** Izoleaza legatura dintre statusul cursei si bani: taxele de anulare si no-show incasate, cursele finalizate platite cu 0 lei si cursele refuzate care au generat castig.
+- **Controlul Calitatii Datelor (Q18):** Semnaleaza inregistrarile suspecte pentru verificare manuala: curse finalizate pe 0 lei, cu distanta sau durata zero, viteze nerealiste de peste 140 km/h si curse mai lungi de 3 ore.
+- **Eficienta Pret pe Km Saptamanal (Q19):** Procentul saptamanal de curse finalizate sub **2.5** si **3.0 LEI / km**, plus media si media agregata LEI / km pe fiecare saptamana.
+- **Raport Z Cash Zilnic (Q20):** Cash-ul incasat zilnic de la pasageri (pret cursa + taxa de rezervare + taxe drum - reducerile in-app si de rotunjire), cu toate zilele din calendar, inclusiv zilele libere (0.00).
+- **Raport Z Cash Saptamanal (Q21):** Aceeasi formula de cash agregata Luni - Duminica, cu intervale etichetate (ex: 29.09 - 04.10).
+
 ---
 
 ### ⚡ Strategia Operationala Sintetizata (Act)
@@ -187,7 +203,7 @@ Este un proiect de Data Analytics aplicat, bazat pe activitatea mea reala ca sof
 
 ### 📂 Structura Repository-ului
 
-- `/.github/workflows/` - Pipeline CI/CD GitHub Actions (`weekly_extraction.yml`).
+- `/.github/workflows/` - Pipeline CI/CD GitHub Actions (`weekly_extraction_bolt_v3.yml`).
 - `/python/` - Scriptul Python de extragere si incarcare Azure (`bolt_fleet_extractor.py`).
 - `/data/` - Folder radacina pentru date locale (`data_bronze/` este ignorat in Git pentru confidentialitate).
 - `/sql/` - Interogari SQL BigQuery si exporturile rezultatelor analitice.

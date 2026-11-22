@@ -5,7 +5,7 @@ WITH raw_logs AS (
 
 calculated_logs AS (
   SELECT
-    -- 1. Anonimizare GDPR pentru a putea face JOIN in siguranta cu silver_orders
+    -- 1. Pseudonimizare GDPR pentru a putea face JOIN in siguranta cu silver_orders
     TO_HEX(SHA256(driver_uuid)) AS driver_uuid_hash,
     TO_HEX(SHA256(vehicle_uuid)) AS vehicle_uuid_hash,
 

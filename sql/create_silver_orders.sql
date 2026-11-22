@@ -9,7 +9,7 @@ orders_with_datetimes AS (
     order_reference,
     driver_uuid,
     
-    -- 1. Governance & PII (Anonimizare GDPR)
+    -- 1. Governance & PII (Pseudonimizare GDPR)
     TO_HEX(SHA256(driver_uuid)) AS driver_uuid_hash,
     TO_HEX(SHA256(partner_uuid)) AS partner_uuid_hash,
 
@@ -18,10 +18,10 @@ orders_with_datetimes AS (
     order_status,
 
     -- Curatare diacritice pe campurile de text (a, i, a, s, t)
-    REGEXP_REPLACE(TRANSLATE(driver_cancelled_reason, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaisaAAISTstST'), r'[^\x00-\x7F]', '') AS driver_cancelled_reason,
-    REGEXP_REPLACE(TRANSLATE(price_review_reason, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaisaAAISTstST'), r'[^\x00-\x7F]', '') AS price_review_reason,
-    REGEXP_REPLACE(TRANSLATE(pickup_address, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaisaAAISTstST'), r'[^\x00-\x7F]', '') AS pickup_address,
-    REGEXP_REPLACE(TRANSLATE(destination_address, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaisaAAISTstST'), r'[^\x00-\x7F]', '') AS destination_address,
+    REGEXP_REPLACE(TRANSLATE(driver_cancelled_reason, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaistAAISTstST'), r'[^\x00-\x7F]', '') AS driver_cancelled_reason,
+    REGEXP_REPLACE(TRANSLATE(price_review_reason, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaistAAISTstST'), r'[^\x00-\x7F]', '') AS price_review_reason,
+    REGEXP_REPLACE(TRANSLATE(pickup_address, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaistAAISTstST'), r'[^\x00-\x7F]', '') AS pickup_address,
+    REGEXP_REPLACE(TRANSLATE(destination_address, 'ăâîșțĂÂÎȘȚşţŞŢ', 'aaistAAISTstST'), r'[^\x00-\x7F]', '') AS destination_address,
 
     is_scheduled,
     is_optional,
@@ -223,7 +223,7 @@ SELECT
   category_info_name,                                     -- 56
   vehicle_model,                                          -- 57
 
-  -- Anonimizare PII (GDPR)
+  -- Pseudonimizare PII (GDPR)
   driver_uuid_hash,                                       -- 58
   partner_uuid_hash,                                      -- 59
 
