@@ -86,3 +86,35 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
   - `WeekNumber`, `WeekLabel` ("Săpt 09").
   - `DayOfWeekNumber` (1=Luni .. 7=Duminică), `DayOfWeekName` (Luni..Duminică), `DayOfWeekShort`.
   - `IsWeekend` (Logical: TRUE pentru Sâmbătă și Duminică).
+
+---
+
+## 4. Foaia de Parcurs (Next Steps / Roadmap)
+
+### Pasul 1 (Imediat următor): Configurare Model View (Relații & Setări)
+1. **Configurare Relații Star Schema:**
+   - `DimDate[Date]` `1` ---> `*` `FactTrips[TripDate]` (Active, Single direction).
+   - `DimTime[Hour]` `1` ---> `*` `FactTrips[TripHour]` (Active, Single direction).
+2. **Dezactivare Auto Date/Time:** Oprirea generării automate a tabelelor interne ascunse de dată pentru optimizarea performanței.
+3. **Marcare Date Table:** Clic dreapta pe `DimDate` -> `Mark as Date Table` pe coloana `Date`.
+4. **Sort by Column:**
+   - `DimDate[MonthName]` sortat după `MonthNumber`.
+   - `DimDate[YearMonth]` sortat după `YearMonthKey`.
+   - `DimDate[DayOfWeekName]` sortat după `DayOfWeekNumber`.
+   - `DimTime[HourLabel]` sortat după `Hour`.
+
+### Pasul 2: Creare Tabel de Măsuri DAX (`_Measures`)
+1. Creare tabel gol dedicat pentru măsuri (`Enter Data` -> `_Measures`).
+2. **Măsuri de bază (Base Metrics):**
+   - `[Total Trips]`, `[Finished Trips]`, `[Cancelled Trips]`, `[Cancellation Rate %]`
+   - `[Gross Revenue]` (`order_price_ride_price`), `[Net Earnings]` (`order_price_net_earnings`), `[Bolt Commission]`
+   - `[Total Distance KM]` (`ride_distance_km`), `[Total Hours Driven]` (din secunde / 3600)
+3. **Măsuri de eficiență & profitabilitate:**
+   - `[Net Earnings / Hour]`, `[Net Earnings / KM]`, `[Average Fare per Finished Trip]`
+4. **Time Intelligence DAX:**
+   - `[Net Earnings WoW %]` (Week over Week), `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`
+
+### Pasul 3: Raport & UX/UI (Storytelling Vizual)
+- **Pagina 1: Executive Overview** (KPI Cards mari, evoluție săptămânală a câștigurilor, distribuție Cash vs Card).
+- **Pagina 2: Eficiență & Rentabilitate Orare** (Heatmap / grafic pe ore de vârf vs intervale liniștite, randament lei/oră).
+- **Pagina 3: Mobilitate & Comportament Comenzi** (curse anulate de șofer vs client, distanțe medii, pickup time).
