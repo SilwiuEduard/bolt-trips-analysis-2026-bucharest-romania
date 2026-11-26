@@ -1,0 +1,166 @@
+table DimDate
+	lineageTag: 4b2b3246-e91e-40e2-acba-67a4c9db1fd5
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d50f7756-ad12-4d8e-80a9-0ed0fd65dae8
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 3fba7c5e-30c6-4c56-be07-4a78984c069e
+			defaultHierarchy: LocalDateTable_f5876427-4d4b-4fae-bc86-f3c89c9c1562.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: da4747f8-61f7-46aa-be28-b74d46193437
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: a71c1d29-5433-46d1-94ef-97089a08f3cc
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: cc667490-7021-4266-8a6b-35d23e8d9419
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		lineageTag: 6b0898f1-8f08-4b53-a32c-f5341bed32cf
+		summarizeBy: none
+		sourceColumn: MonthShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0446dfaa-0e6b-4dd4-bcb8-8fc19c8150c0
+		summarizeBy: count
+		sourceColumn: YearMonthKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: b2724c7d-5a73-4e30-9878-bfe0c9c5ed82
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 7173d63c-a05a-4a48-88f2-efc89de89f25
+		summarizeBy: sum
+		sourceColumn: WeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekLabel
+		dataType: string
+		lineageTag: 7d5a17f8-0f10-4bd4-81cf-b76d1356e474
+		summarizeBy: none
+		sourceColumn: WeekLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 94528e75-2065-4f61-a4f8-181f73bac902
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekName
+		dataType: string
+		lineageTag: fd17dae8-a814-4174-a78d-37ee9c03eb12
+		summarizeBy: none
+		sourceColumn: DayOfWeekName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekShort
+		dataType: string
+		lineageTag: e6d0e5a0-d862-42aa-8508-4782042e3587
+		summarizeBy: none
+		sourceColumn: DayOfWeekShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aeedcfe3-960c-4302-b1ce-e2650b98b033
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source = ```
+				let
+				    // 1. Definim intervalul de date pentru anul activității (2026)
+				    StartDate = #date(2026, 1, 1),
+				    EndDate = #date(2026, 12, 31),
+				    
+				    // 2. Calculăm numărul total de zile din an (365)
+				    DayCount = Duration.Days(Duration.From(EndDate - StartDate)) + 1,
+				    
+				    // 3. Generăm lista completă de date consecutive
+				    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    
+				    // 4. Convertim lista în tabel și setăm tipul Date
+				    #"Converted to Table" = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Date", type date}}),
+				    
+				    // 5. Adăugăm coloanele de An și Lună
+				    #"Added Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Added MonthNumber" = Table.AddColumn(#"Added Year", "MonthNumber", each Date.Month([Date]), Int64.Type),
+				    #"Added MonthName" = Table.AddColumn(#"Added MonthNumber", "MonthName", each Date.ToText([Date], "MMMM", "ro-RO"), type text),
+				    #"Added MonthShort" = Table.AddColumn(#"Added MonthName", "MonthShort", each Date.ToText([Date], "MMM", "ro-RO"), type text),
+				    #"Added YearMonthKey" = Table.AddColumn(#"Added MonthShort", "YearMonthKey", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    #"Added YearMonth" = Table.AddColumn(#"Added YearMonthKey", "YearMonth", each Date.ToText([Date], "MMM yyyy", "ro-RO"), type text),
+				    
+				    // 6. Adăugăm Săptămânile (standard ISO: săptămâna începe Luni)
+				    #"Added WeekNumber" = Table.AddColumn(#"Added YearMonth", "WeekNumber", each Date.WeekOfYear([Date], Day.Monday), Int64.Type),
+				    #"Added WeekLabel" = Table.AddColumn(#"Added WeekNumber", "WeekLabel", each "Săpt " & Text.PadStart(Text.From([WeekNumber]), 2, "0"), type text),
+				    
+				    // 7. Adăugăm Zilele din săptămână (1 = Luni, 7 = Duminică)
+				    #"Added DayOfWeekNumber" = Table.AddColumn(#"Added WeekLabel", "DayOfWeekNumber", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    #"Added DayOfWeekName" = Table.AddColumn(#"Added DayOfWeekNumber", "DayOfWeekName", each Date.ToText([Date], "dddd", "ro-RO"), type text),
+				    #"Added DayOfWeekShort" = Table.AddColumn(#"Added DayOfWeekName", "DayOfWeekShort", each Date.ToText([Date], "ddd", "ro-RO"), type text),
+				    
+				    // 8. Marcaj Weekend (TRUE pentru Sâmbătă și Duminică)
+				    #"Added IsWeekend" = Table.AddColumn(#"Added DayOfWeekShort", "IsWeekend", each if [DayOfWeekNumber] >= 6 then true else false, type logical)
+				in
+				    #"Added IsWeekend"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,460 @@
+table FactTrips
+	lineageTag: 087b9336-8e08-4ff9-89cf-2aeb9f279f8e
+
+	column order_reference
+		dataType: string
+		lineageTag: 454817a2-a5fe-4002-9d68-1e8930dfba04
+		summarizeBy: none
+		sourceColumn: order_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 214b9653-ecf1-423f-bedc-b6ece47e9c66
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 58f0f4fc-eed5-425c-a9b2-95a3c77a69cc
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_cancelled_reason
+		dataType: string
+		lineageTag: 1304b9df-47eb-4f87-9926-9269511c8a6b
+		summarizeBy: none
+		sourceColumn: driver_cancelled_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_optional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6a80dae1-5c0a-4ec5-8d07-e5a3e6777e9c
+		summarizeBy: none
+		sourceColumn: is_optional
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_review_reason
+		dataType: string
+		lineageTag: f5db302e-f9e7-4b19-a2d6-0d1f545788fe
+		summarizeBy: none
+		sourceColumn: price_review_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickup_distance_km
+		dataType: double
+		lineageTag: d5ef1371-3067-4f83-a7a8-c32af9c72f3c
+		summarizeBy: sum
+		sourceColumn: pickup_distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ride_distance_km
+		dataType: double
+		lineageTag: 59469a53-1b2d-4a9f-bbf0-bfc02475e601
+		summarizeBy: sum
+		sourceColumn: ride_distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_trip_distance_km
+		dataType: double
+		lineageTag: 75ffc9c9-266a-4341-a88c-621bf869f9bc
+		summarizeBy: sum
+		sourceColumn: total_trip_distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column predicted_ride_distance_km
+		dataType: double
+		lineageTag: c6cff013-7e05-4d20-a7c1-0da4ef8103b1
+		summarizeBy: sum
+		sourceColumn: predicted_ride_distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dif_distance_vs_predicted
+		dataType: double
+		lineageTag: 261e4362-41d8-4b78-9963-ced2c1504de5
+		summarizeBy: sum
+		sourceColumn: dif_distance_vs_predicted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pickup_duration_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 37329e0a-a628-46d8-a12f-2eed191b16b0
+		summarizeBy: sum
+		sourceColumn: pickup_duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ride_duration_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 60e10998-61e2-4c18-aff4-256cd872ea5f
+		summarizeBy: sum
+		sourceColumn: ride_duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_trip_duration_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d9a6a7f-7dd4-4e89-af5e-75da97b2f51f
+		summarizeBy: sum
+		sourceColumn: total_trip_duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column lei_per_km_ride
+		dataType: double
+		lineageTag: 6cb8c0e9-b28c-4620-8de6-eed9651231b8
+		summarizeBy: sum
+		sourceColumn: lei_per_km_ride
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lei_per_km_total
+		dataType: double
+		lineageTag: 32305822-d26e-4aaf-98b7-d06d72c4a14d
+		summarizeBy: sum
+		sourceColumn: lei_per_km_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lei_per_min_ride
+		dataType: double
+		lineageTag: 3d93eba2-14e2-466b-b278-8a363beeb8f3
+		summarizeBy: sum
+		sourceColumn: lei_per_min_ride
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lei_per_min_total
+		dataType: double
+		lineageTag: 8493688f-c033-4915-bc1e-e7c0c387de15
+		summarizeBy: sum
+		sourceColumn: lei_per_min_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_ride_price
+		dataType: double
+		lineageTag: f9b12715-c6fd-4929-a00e-d1b96ef78d54
+		summarizeBy: sum
+		sourceColumn: order_price_ride_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_net_earnings
+		dataType: double
+		lineageTag: 2fbf0648-354c-49dd-bbf6-8e718b93142d
+		summarizeBy: sum
+		sourceColumn: order_price_net_earnings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_commission
+		dataType: double
+		lineageTag: cbb52f56-8e42-4475-a566-fedbbc9d9289
+		summarizeBy: sum
+		sourceColumn: order_price_commission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_booking_fee
+		dataType: double
+		lineageTag: 861f9e29-c179-40ea-948c-325c304033d0
+		summarizeBy: sum
+		sourceColumn: order_price_booking_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_cancellation_fee
+		dataType: double
+		lineageTag: 75e7d5c5-7613-4bd1-975f-b16b30a41aec
+		summarizeBy: sum
+		sourceColumn: order_price_cancellation_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_cash_discount
+		dataType: double
+		lineageTag: 4c2b08c7-fd51-47e1-8812-e78902e4c6b3
+		summarizeBy: sum
+		sourceColumn: order_price_cash_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_in_app_discount
+		dataType: double
+		lineageTag: 8d1a7874-5fad-4a80-a72d-70f135c96671
+		summarizeBy: sum
+		sourceColumn: order_price_in_app_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_tip
+		dataType: double
+		lineageTag: e7e281c1-6255-4ed5-9402-7c3db3890852
+		summarizeBy: sum
+		sourceColumn: order_price_tip
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_price_toll_fee
+		dataType: double
+		lineageTag: 3a48ae1a-e441-4a93-b2ee-80a092dc15d3
+		summarizeBy: sum
+		sourceColumn: order_price_toll_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pickup_address
+		dataType: string
+		lineageTag: 05013f80-5660-4605-a5fa-77fa958ff9a2
+		summarizeBy: none
+		sourceColumn: pickup_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_address
+		dataType: string
+		lineageTag: 56c984ae-6dc9-4832-aae7-b9be448e27ce
+		summarizeBy: none
+		sourceColumn: destination_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_info_name
+		dataType: string
+		lineageTag: 5df7be99-e238-434d-bbec-7c832ba0985c
+		summarizeBy: none
+		sourceColumn: category_info_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_created_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c55e3d25-2228-4e41-9622-ca23fdf69099
+		summarizeBy: none
+		sourceColumn: order_created_datetime
+
+		variation Variation
+			isDefault
+			relationship: bc83b52b-f96b-43da-ad05-a738c48dbbc9
+			defaultHierarchy: LocalDateTable_2c29a1d0-e218-4330-82e2-260fa1291e82.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_accepted_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9ed2a858-a601-4b35-b61e-d921418c1603
+		summarizeBy: none
+		sourceColumn: order_accepted_datetime
+
+		variation Variation
+			isDefault
+			relationship: c92f6621-354e-4332-b889-a902c11abb85
+			defaultHierarchy: LocalDateTable_35e24bfe-3385-4031-9b48-1707eb6693cf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_pickup_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fda1d512-a0c9-4dd0-b24e-77618046222d
+		summarizeBy: none
+		sourceColumn: order_pickup_datetime
+
+		variation Variation
+			isDefault
+			relationship: 53b00f90-2838-436b-89c8-0c03e953f937
+			defaultHierarchy: LocalDateTable_e51cb7ca-9487-4ef6-b3fb-3cd7f6fb2e07.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_drop_off_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: add8a448-43b0-4b77-956c-b382f7bd41e7
+		summarizeBy: none
+		sourceColumn: order_drop_off_datetime
+
+		variation Variation
+			isDefault
+			relationship: 2714314f-64aa-48ef-b683-88dbc90d23cf
+			defaultHierarchy: LocalDateTable_13c1465e-982b-47b0-9ab6-a262b34b8502.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_finished_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 47849c57-dd0e-4bcd-99d0-8cc87c86e544
+		summarizeBy: none
+		sourceColumn: order_finished_datetime
+
+		variation Variation
+			isDefault
+			relationship: cf477444-1091-4c55-b334-d2962391c7e9
+			defaultHierarchy: LocalDateTable_acadfee5-00bf-4977-9474-6c48892ea74e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_cancelled_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 18ca8608-07a8-4f97-a550-045d5a152048
+		summarizeBy: none
+		sourceColumn: order_cancelled_datetime
+
+		variation Variation
+			isDefault
+			relationship: 91ae4762-19fc-4aa8-ba16-beea02cf8287
+			defaultHierarchy: LocalDateTable_73ca9758-2471-436b-9bc2-1a990d61e135.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_no_show_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f53bb47d-2774-413f-86c7-5a8059f9bc16
+		summarizeBy: none
+		sourceColumn: order_no_show_datetime
+
+		variation Variation
+			isDefault
+			relationship: 30842ddf-c39d-412c-bf66-c8697d5e5bb8
+			defaultHierarchy: LocalDateTable_c9f7c695-3a5e-4a1d-ae01-2eb8c5bf4828.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_confirmed_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b8f14161-e257-46c1-bc47-21322fe83e0b
+		summarizeBy: none
+		sourceColumn: payment_confirmed_datetime
+
+		variation Variation
+			isDefault
+			relationship: 7dde7041-c7c6-4c69-8038-8922c4349297
+			defaultHierarchy: LocalDateTable_6aae9693-404c-4d72-94ed-09f9c766a7b8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c86802d1-ba18-4601-9ce3-42b602122840
+		summarizeBy: none
+		sourceColumn: ingestion_datetime
+
+		variation Variation
+			isDefault
+			relationship: e3003ff3-e8df-49ff-9e50-dd7615a2ae7b
+			defaultHierarchy: LocalDateTable_abe0e636-65ee-48e6-93cd-64914576e9a5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 83f4b2e8-17df-422d-872c-32c4ff98d2b5
+		summarizeBy: none
+		sourceColumn: TripDate
+
+		variation Variation
+			isDefault
+			relationship: 964cb8e0-62cd-47d7-9415-0e99a0d549d4
+			defaultHierarchy: LocalDateTable_5fba1707-8e25-44f1-9969-58d210e50c57.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TripHour
+		dataType: int64
+		formatString: 0
+		lineageTag: 29a13416-cf9d-4b4f-a75c-eacdffd2a3a4
+		summarizeBy: sum
+		sourceColumn: TripHour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTrips = m
+		mode: import
+		source =
+				let
+				    Source = AzureStorage.Blobs("bolttrips"),
+				    silver1 = Source{[Name="silver"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(silver1, each ([Name] = "silver_orders_000000000000.csv")),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"order_reference", type text}, {"payment_method", type text}, {"order_status", type text}, {"order_created_date", type date}, {"order_created_time", type time}, {"order_accepted_date", type date}, {"order_accepted_time", type time}, {"order_pickup_date", type date}, {"order_pickup_time", type time}, {"order_drop_off_date", type date}, {"order_drop_off_time", type time}, {"order_finished_date", type date}, {"order_finished_time", type time}, {"payment_confirmed_date", type date}, {"payment_confirmed_time", type time}, {"order_no_show_date", type any}, {"order_no_show_time", type any}, {"order_cancelled_date", type date}, {"order_cancelled_time", type time}, {"driver_cancelled_reason", type text}, {"is_optional", type logical}, {"price_review_reason", type text}, {"is_scheduled", type logical}, {"pickup_distance_km", type number}, {"ride_distance_km", type number}, {"total_trip_distance_km", type number}, {"predicted_ride_distance_km", type number}, {"dif_distance_vs_predicted", type number}, {"pickup_duration_formatted", type text}, {"ride_duration_formatted", type text}, {"total_trip_duration_formatted", type text}, {"pickup_duration_minutes", type number}, {"ride_duration_minutes", type number}, {"total_trip_duration_minutes", type number}, {"pickup_duration_seconds", Int64.Type}, {"ride_duration_seconds", Int64.Type}, {"total_trip_duration_seconds", Int64.Type}, {"lei_per_km_ride", type number}, {"lei_per_km_total", type number}, {"lei_per_min_ride", type number}, {"lei_per_min_total", type number}, {"order_price_ride_price", type number}, {"order_price_net_earnings", type number}, {"order_price_commission", type number}, {"order_price_booking_fee", Int64.Type}, {"order_price_cancellation_fee", Int64.Type}, {"order_price_cash_discount", type number}, {"order_price_in_app_discount", type number}, {"order_price_tip", Int64.Type}, {"order_price_toll_fee", Int64.Type}, {"pickup_address", type text}, {"destination_address", type text}, {"order_stops", type text}, {"category_info_vehicle_type", type text}, {"category_info_seats", Int64.Type}, {"category_info_name", type text}, {"vehicle_model", type text}, {"driver_uuid_hash", type text}, {"partner_uuid_hash", type text}, {"order_created_datetime", type datetime}, {"order_accepted_datetime", type datetime}, {"order_pickup_datetime", type datetime}, {"order_drop_off_datetime", type datetime}, {"order_finished_datetime", type datetime}, {"order_cancelled_datetime", type datetime}, {"order_no_show_datetime", type any}, {"payment_confirmed_datetime", type datetime}, {"ingestion_datetime", type datetime}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"order_reference", "payment_method", "order_status", "driver_cancelled_reason", "is_optional", "price_review_reason", "pickup_distance_km", "ride_distance_km", "total_trip_distance_km", "predicted_ride_distance_km", "dif_distance_vs_predicted", "pickup_duration_seconds", "ride_duration_seconds", "total_trip_duration_seconds", "lei_per_km_ride", "lei_per_km_total", "lei_per_min_ride", "lei_per_min_total", "order_price_ride_price", "order_price_net_earnings", "order_price_commission", "order_price_booking_fee", "order_price_cancellation_fee", "order_price_cash_discount", "order_price_in_app_discount", "order_price_tip", "order_price_toll_fee", "pickup_address", "destination_address", "category_info_name", "order_created_datetime", "order_accepted_datetime", "order_pickup_datetime", "order_drop_off_datetime", "order_finished_datetime", "order_cancelled_datetime", "order_no_show_datetime", "payment_confirmed_datetime", "ingestion_datetime"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Other Columns",{{"order_price_toll_fee", type number}, {"order_price_cancellation_fee", type number}, {"order_price_booking_fee", type number}, {"order_price_tip", type number}, {"order_no_show_datetime", type datetime}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "TripDate", each DateTime.Date( if [order_finished_datetime] <> null then [order_finished_datetime] else [order_created_datetime] )),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"TripDate", type date}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type2", "TripHour", each Time.Hour( DateTime.Time( if [order_finished_datetime] <> null then [order_finished_datetime] else [order_created_datetime] ) )),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom1",{{"TripHour", Int64.Type}})
+				in
+				    #"Changed Type3"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

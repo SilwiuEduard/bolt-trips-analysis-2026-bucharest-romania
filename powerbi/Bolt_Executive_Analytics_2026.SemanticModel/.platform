@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bolt_Executive_Analytics_2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f73b4420-73ce-49bb-bd79-f535c9cd494c"
+  }
+}

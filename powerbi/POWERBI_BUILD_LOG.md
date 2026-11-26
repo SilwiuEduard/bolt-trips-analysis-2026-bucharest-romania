@@ -1,0 +1,88 @@
+# Bolt Executive Analytics 2026 - Power BI Build Log & Architecture Guide
+
+Acest document consemnează toți pașii de arhitectură, transformare a datelor (Power Query / M), modelare dimensională (Star Schema), măsuri DAX și design UX/UI realizați în construirea raportului executiv pentru activitatea Bolt București 2026.
+
+---
+
+## 1. Inițializarea Proiectului & Configurare Format
+- **Format ales:** `Power BI Project (*.pbip)`
+- **Nume fișier:** `Bolt_Executive_Analytics_2026.pbip`
+- **Cale locală:** `D:\01. Career\5. Data Analyst\3. Proiect Bolt\bolt-trips-analysis-2026-bucharest-romania\powerbi\`
+- **De ce `.pbip` și nu `.pbix` standard?**
+  - Sprijină controlul versiunilor (Git) prin salvarea definițiilor de tabele, măsuri DAX (`definition.tmdl` / `model.bim`) și componente vizuale (`.json`) în format text uman lizibil.
+  - Permite audit direct de cod, colaborare și automatizare CI/CD.
+
+---
+
+## 2. Ingestie & Conectare la Sursa de Date (Cloud Lakehouse)
+- **Arhitectură Medallion:** Datele provin din containerul `silver` din Azure Blob Storage (`bolttrips.blob.core.windows.net`), reprezentând comenzile curățate și standardizate din BigQuery.
+
+### 2.1. Conectare la Azure Blob Storage
+1. În Power BI Desktop: `Home` -> `Get Data` -> `More...` -> `Azure Blob Storage`.
+2. **Account name or URL:** `bolttrips` (sau `https://bolttrips.blob.core.windows.net`).
+3. **Autentificare:** `Account Key` (extrasă din Azure Portal / connection string securizat).
+4. **Navigator:** Selectare container `silver`.
+5. **Decizie cheie:** Clic pe **`Transform Data`** (evităm `Load` direct pentru a preveni încărcarea metadatelor brute de fișiere).
+
+### 2.2. Pregătire tabel de fapte: `FactTrips`
+1. În **Power Query Editor**, redenumire query curent din `silver` în **`FactTrips`**.
+2. **Filtrare fișier sursă:**
+   - Pe coloana `Name`, aplicat filtru: selectat doar `silver_orders_000000000000.csv` (exclus `silver_state_logs...`).
+3. **Despachetare conținut CSV:**
+   - Clic pe `Combine Files` pe coloana `Content`.
+   - Setări confirmate în dialogul *Combine Files*: Encoding `65001: Unicode (UTF-8)`, Delimiter: `Comma`.
+   - Parsare finalizată cu succes.
+4. **Column Pruning (Choose Columns):**
+   - Reducere de la 68 de coloane la coloanele esențiale pentru analiză (optimizare VertiPaq & memorie).
+   - > **Notă flexibilitate & mentenanță:** Oricând se dorește adăugarea sau eliminarea unor coloane în viitor, se dă clic pe rotița dințată (⚙️) din dreptul pasului `Removed Other Columns` (sau dublu-clic pe pas) din panoul *Applied Steps*, iar fereastra de selecție se redeschide fără a afecta pașii următori.
+   - **Coloane reținute:**
+     - *Identificare & Clasificare:* `order_reference`, `payment_method`, `order_status`, `driver_cancelled_reason`, `is_optional`, `price_review_reason`, `category_info_name`.
+     - *Distanțe:* `pickup_distance_km`, `ride_distance_km`, `total_trip_distance_km`, `predicted_ride_distance_km`, `dif_distance_vs_predicted`.
+     - *Durate:* `pickup_duration_seconds`, `ride_duration_seconds`, `total_trip_duration_seconds` (standardizat pe secunde/întregi).
+     - *Financiar:* `lei_per_km_ride`, `lei_per_km_total`, `lei_per_min_ride`, `lei_per_min_total`, `order_price_ride_price`, `order_price_net_earnings`, `order_price_commission`, `order_price_booking_fee`, `order_price_cancellation_fee`, `order_price_cash_discount`, `order_price_in_app_discount`, `order_price_tip`, `order_price_toll_fee`.
+     - *Geografic:* `pickup_address`, `destination_address`.
+     - *Timestamps:* `order_created_datetime`, `order_accepted_datetime`, `order_pickup_datetime`, `order_drop_off_datetime`, `order_finished_datetime`, `order_cancelled_datetime`, `order_no_show_datetime`, `payment_confirmed_datetime`, `ingestion_datetime`.
+
+5. **Optimizare & Corectare Tipuri de Date (Data Types):**
+   - Corectat `order_price_tip`, `order_price_booking_fee`, `order_price_cancellation_fee` din Whole Number (`123`) în **Decimal Number (`1.2`)** pentru a preveni erorile de refresh sau trunchierea zecimalelor financiare.
+   - Corectat `order_no_show_datetime` din Any (`ABC 123`) în **Date/Time (`📅🕒`)** pentru consistență temporală și funcții de durată DATEDIFF.
+
+6. **Creare Chei Dimensionale în Tabelul de Fapte:**
+   - **`TripDate` (Date):**
+     `DateTime.Date( if [order_finished_datetime] <> null then [order_finished_datetime] else [order_created_datetime] )`
+     *Rol:* Cheie curată de dată (fără oră) pentru relația activă (1:*) cu `DimDate`.
+   - **`TripHour` (Whole Number):**
+     `Time.Hour( DateTime.Time( if [order_finished_datetime] <> null then [order_finished_datetime] else [order_created_datetime] ) )`
+     *Rol:* Cheie numerică de la 0 la 23 pentru relația cu `DimTime` (analize orare, rush hours).
+
+---
+
+## 3. Construirea Modelului Dimensional (Star Schema)
+
+### 3.1. Dimensiunea de Timp: `DimTime`
+- Creată ca **Blank Query** generat pur în cod M (fără dependență de fișiere externe).
+- **Granularitate:** 24 de rânduri (orele 0 - 23).
+- **Coloane generate:**
+  - `Hour` (Int64.Type) - Cheie primară (0..23) legată la `FactTrips[TripHour]`.
+  - `HourLabel` (Text) - Format afișare vizuală ("00:00", "01:00", ..., "23:00").
+  - `TimeOfDay` (Text) - Segmente operaționale specifice București:
+    - `Noaptea (00-06)`
+    - `Vârf Dimineață (06-10)`
+    - `Zi / Inter-vârf (10-15)`
+    - `Vârf Zi (15-19)`
+    - `Seara (19-24)`
+  - `IsPeakHour` (Logical) - Marcaj binar ore de vârf (`TRUE` pentru 06-10 și 15-19).
+
+### 3.2. Dimensiunea Calendaristică Oficială: `DimDate`
+- Creată ca **Blank Query** pur în cod M pe anul de analiză 2026 (`#date(2026, 1, 1)` - `#date(2026, 12, 31)`).
+- **Standarde Time Intelligence respectate:**
+  - Fără discontinuități / goluri de zile (365 zile consecutive).
+  - Fără valori duplicate, tip strict `Date`.
+  - Săptămâna începe Luni (`Day.Monday`), aliniat cu ciclurile de decontare Bolt și standardul ISO.
+- **Coloane generate:**
+  - `Date` (Date) - Cheie primară (1:*) către `FactTrips[TripDate]`.
+  - `Year`, `MonthNumber`, `MonthName` (română: Ianuarie..Decembrie), `MonthShort`.
+  - `YearMonth` ("Mar 2026") asociat cheii `YearMonthKey` (202603).
+  - `WeekNumber`, `WeekLabel` ("Săpt 09").
+  - `DayOfWeekNumber` (1=Luni .. 7=Duminică), `DayOfWeekName` (Luni..Duminică), `DayOfWeekShort`.
+  - `IsWeekend` (Logical: TRUE pentru Sâmbătă și Duminică).

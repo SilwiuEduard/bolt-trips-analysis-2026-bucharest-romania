@@ -1,0 +1,72 @@
+table DimTime
+	lineageTag: 3394baad-13c2-4125-a9ae-ec82df75b992
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 9babf591-d3a1-46e0-b3a3-c37f8937f25e
+		summarizeBy: sum
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourLabel
+		dataType: string
+		lineageTag: 4e6ebde0-a952-4556-8b66-13bcf7b3d00a
+		summarizeBy: none
+		sourceColumn: HourLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimeOfDay
+		dataType: string
+		lineageTag: 60565b38-885e-4c4f-b27c-cdd406a9257e
+		summarizeBy: none
+		sourceColumn: TimeOfDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPeakHour
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7399cd08-3b65-4799-9dfc-25d132097eb0
+		summarizeBy: none
+		sourceColumn: IsPeakHour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTime = m
+		mode: import
+		source = ```
+				let
+				    // Generăm o listă cu numerele de la 0 la 23
+				    Source = {0..23},
+				    
+				    // Transformăm lista în tabel cu coloana Hour
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), {"Hour"}, null, ExtraValues.Error),
+				    
+				    // Setăm tipul de date ca număr întreg (Whole Number)
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Hour", Int64.Type}}),
+				    
+				    // Generăm eticheta formatată text (ex: "00:00", "01:00", "14:00")
+				    #"Added HourLabel" = Table.AddColumn(#"Changed Type", "HourLabel", each Text.PadStart(Text.From([Hour]), 2, "0") & ":00", type text),
+				    
+				    // Segmentăm ziua conform orelor operaționale din București
+				    #"Added TimeOfDay" = Table.AddColumn(#"Added HourLabel", "TimeOfDay", each 
+				        if [Hour] >= 0 and [Hour] < 6 then "Noaptea (00-06)"
+				        else if [Hour] >= 6 and [Hour] < 10 then "Vârf Dimineață (06-10)"
+				        else if [Hour] >= 10 and [Hour] < 15 then "Prânz & Zi  (10-15)"
+				        else if [Hour] >= 15 and [Hour] < 19 then "Vârf Zi (15-19)"
+				        else "Seara (19-24)", type text),
+				        
+				    // Marcaj binar pentru orele de vârf (Vârf Dimineață: 06-10 + Vârf Zi: 15-19)
+				    #"Added IsPeakHour" = Table.AddColumn(#"Added TimeOfDay", "IsPeakHour", each 
+				        if ([Hour] >= 6 and [Hour] < 10) or ([Hour] >= 15 and [Hour] < 19) then true else false, type logical)
+				in
+				    #"Added IsPeakHour"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
