@@ -61,6 +61,61 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 730597ff-36ee-43f0-8df6-9a8a5fcd05f1
 
+	measure 'Gross Revenue' =
+			
+			CALCULATE (
+			    SUM ( FactTrips[order_price_ride_price] ),   -- adun pretul curselor platit de clienti
+			    FactTrips[order_status] = "finished"         -- doar pe cursele finalizate; la anulari pretul are ajustari negative
+			)
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: 0a94b4c6-18ea-45df-81a9-d8f072ba04fb
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Bolt Commission' =
+			
+			CALCULATE (
+			    SUM ( FactTrips[order_price_commission] ),   -- adun comisionul retinut de Bolt
+			    FactTrips[order_status] = "finished"         -- pe aceleasi curse ca la Gross Revenue, ca sa le pot compara
+			)
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: b31941c6-63cb-4b87-8bdc-e44aab446d99
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Commission Rate %' =
+			
+			DIVIDE ( [Bolt Commission], [Gross Revenue] )   -- ce procent din pretul curselor imi ia Bolt
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5ff81454-57f6-49ee-8172-419ec8b75d54
+
+	measure 'Net Earnings' =
+			
+			SUM ( FactTrips[order_price_net_earnings] )   -- adun tot ce am castigat, inclusiv taxele de anulare primite
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: a4be0882-5dcc-42d1-a9e0-b3da131f6551
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure Tips =
+			
+			SUM ( FactTrips[order_price_tip] )   -- adun bacsisul primit (e deja inclus si in Net Earnings)
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: dbe74e66-b5b6-4146-bb90-290b2125d772
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Avg Net per Finished Trip' =
+			
+			DIVIDE (
+			    CALCULATE ( [Net Earnings], FactTrips[order_status] = "finished" ),   -- castigul meu doar din cursele finalizate
+			    [Finished Trips]                                                      -- impartit la numarul de curse finalizate
+			)
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 033faa80-8c4b-4883-b843-f49d926a83f7
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
 	partition _Measures = m
 		mode: import
 		source =

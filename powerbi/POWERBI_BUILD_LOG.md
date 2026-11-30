@@ -128,8 +128,17 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
 - Valori la 30.11.2026: 7.554 comenzi · 3.906 acceptate (51,7%) · 3.242 finalizate · 362 anulări șofer · 302 anulări client · 17,0% rată de anulare.
 - **Limitare cunoscută:** 70 din cele 264 `client_cancelled` au fost anulate de client înainte de acceptare; statusul nu face diferența, deci intră în `[Accepted Orders]` (aproximare de ~2%).
 
+#### 2C ✅ Bani (30.11.2026)
+- **Semnificația coloanelor:** `order_price_ride_price` = prețul plătit de client; `order_price_commission` = comisionul Bolt; `order_price_net_earnings` = ce primește șoferul (≈ preț − comision + bacșiș; bacșișul e inclus); `order_price_tip` = bacșișul, separat.
+- **Decizie de business:** `[Gross Revenue]` și `[Bolt Commission]` doar pe cursele `finished` (pe anulări `ride_price` conține ajustări negative, ex. −12,75 la compensațiile cerute prin tichet). `[Net Earnings]` pe **toate** comenzile, pentru că include și taxele de anulare / no-show primite (~738 lei).
+- `[Gross Revenue]`, `[Bolt Commission]` = `CALCULATE ( SUM ( ... ), FactTrips[order_status] = "finished" )` · `[Commission Rate %]` = `DIVIDE ( [Bolt Commission], [Gross Revenue] )`.
+- `[Net Earnings]` = `SUM ( order_price_net_earnings )` · `[Tips]` = `SUM ( order_price_tip )`.
+- `[Avg Net per Finished Trip]` = `DIVIDE ( CALCULATE ( [Net Earnings], finished ), [Finished Trips] )`. Nu `AVERAGE` pe coloană: aceea ar amesteca și cele 56 de rânduri cu taxe de anulare (22,57 lei în loc de 22,71).
+- Formate: `Currency` cu simbolul *lei (ro-RO)*; totaluri fără zecimale, comisionul și media pe cursă cu 2 zecimale; procent `0.0%`.
+- Valori la 30.11.2026: Gross Revenue 97.288 lei · Bolt Commission 24.013,24 lei (24,7%) · Net Earnings 74.361 lei · Tips 1.317 lei · Avg Net per Finished Trip 22,71 lei.
+- **Insight pentru Pasul 3:** taxe de anulare posibil nerecuperate. ~14-16 `client_cancelled` la peste 2 min de la acceptare și 4 `client_did_not_show` cu peste 5 min de așteptare la preluare, fără compensația de 12,75 lei.
+
 #### Următoarele sub-pași
-- **2C Bani:** `[Gross Revenue]` (`order_price_ride_price`), `[Net Earnings]` (`order_price_net_earnings`), `[Bolt Commission]`, bacșiș, `[Average Fare per Finished Trip]`.
 - **2D Timp & distanță:** `[Total Distance KM]` (`ride_distance_km`), `[Total Hours Driven]` (din secunde / 3600).
 - **2E Eficiență:** `[Net Earnings / Hour]`, `[Net Earnings / KM]`. De decis: ora *în cursă* (FactTrips) sau ora *online* (necesită `silver_state_logs` în model).
 - **2F Time Intelligence:** `[Net Earnings WoW %]`, `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`.
