@@ -138,8 +138,13 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
 - Valori la 30.11.2026: Gross Revenue 97.288 lei · Bolt Commission 24.013,24 lei (24,7%) · Net Earnings 74.361 lei · Tips 1.317 lei · Avg Net per Finished Trip 22,71 lei.
 - **Insight pentru Pasul 3:** taxe de anulare posibil nerecuperate. ~14-16 `client_cancelled` la peste 2 min de la acceptare și 4 `client_did_not_show` cu peste 5 min de așteptare la preluare, fără compensația de 12,75 lei.
 
-#### Următoarele sub-pași
-- **2D Timp & distanță:** `[Total Distance KM]` (`ride_distance_km`), `[Total Hours Driven]` (din secunde / 3600).
+#### 2D ✅ Timp și distanță (30.11.2026)
+- Pe cursele finalizate: `total_trip = pickup (drum gol până la client) + ride (drum cu clientul)`, atât în km cât și în secunde (verificat pe date).
+- **Decizie de business:** toate măsurile doar pe `finished`. Pe celelalte statusuri valorile nu reprezintă drum real (ex. `driver_rejected` are 8.803 km de pickup din oferte refuzate și ~661 ore de `ride_duration`; 2 `driver_cancelled_after_accept` au durate negative).
+- `[Ride KM]`, `[Pickup KM]` = `CALCULATE ( SUM ( ... ), finished )` · `[Total KM]` = `[Pickup KM] + [Ride KM]` (moștenește filtrul din cele două măsuri).
+- `[Ride Hours]`, `[Total Trip Hours]` = secunde adunate / 3600 · `[Avg Pickup Minutes]` = secunde de pickup / 60 / `[Finished Trips]`.
+- Valori la 30.11.2026: Ride 18.754,5 km · Pickup 3.769,9 km · Total 22.524,4 km · Ride 767,6 h · Total Trip 933,2 h · pickup mediu 3,1 min.
+- **Limitare cunoscută:** km și timpul până la clienții care au anulat / nu au venit nu sunt incluse (date nesigure pe acele statusuri).
 - **2E Eficiență:** `[Net Earnings / Hour]`, `[Net Earnings / KM]`. De decis: ora *în cursă* (FactTrips) sau ora *online* (necesită `silver_state_logs` în model).
 - **2F Time Intelligence:** `[Net Earnings WoW %]`, `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`.
 - **2G Organizare:** display folders, descrieri pe măsuri.

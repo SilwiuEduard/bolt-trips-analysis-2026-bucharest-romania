@@ -116,6 +116,66 @@ table _Measures
 
 		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
 
+	measure 'Ride KM' =
+			
+			CALCULATE (
+			    SUM ( FactTrips[ride_distance_km] ),   -- adun km mersi cu clientul in masina
+			    FactTrips[order_status] = "finished"   -- doar pe cursele finalizate; la refuzate distanta e doar din oferta
+			)
+		formatString: #,0.00
+		lineageTag: d8019011-5d00-4f7e-9420-d8954007080a
+
+	measure 'Pickup KM' =
+			
+			CALCULATE (
+			    SUM ( FactTrips[pickup_distance_km] ),   -- adun km mersi gol pana la client
+			    FactTrips[order_status] = "finished"
+			)
+		formatString: #,0.00
+		lineageTag: 12c5fe39-a1d7-4253-8f09-e15cc3418063
+
+	measure 'Total KM' =
+			
+			[Pickup KM] + [Ride KM]   -- refolosesc cele doua masuri: drumul gol + drumul cu clientul
+		formatString: #,0.00
+		lineageTag: 324377a2-8682-4e48-8567-17f4e5816002
+
+	measure 'Ride Hours' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( FactTrips[ride_duration_seconds] ),   -- adun secundele cu clientul in masina
+			        FactTrips[order_status] = "finished"
+			    ),
+			    3600                                            -- si le transform in ore
+			)
+		formatString: 0.0
+		lineageTag: 20afb97c-f1e3-46b1-81f1-cf65c4196a30
+
+	measure 'Total Trip Hours' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( FactTrips[total_trip_duration_seconds] ),   -- adun secundele de pickup + cursa
+			        FactTrips[order_status] = "finished"
+			    ),
+			    3600                                                  -- si le transform in ore
+			)
+		formatString: 0.0
+		lineageTag: c741dc1a-99fe-4571-b700-c9f1ec8e592f
+
+	measure 'Avg Pickup Minutes' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( FactTrips[pickup_duration_seconds] ),   -- adun secundele in care am mers spre clienti
+			        FactTrips[order_status] = "finished"
+			    ) / 60,                                           -- le transform in minute
+			    [Finished Trips]                                  -- si le impart la numarul de curse finalizate
+			)
+		formatString: 0.0
+		lineageTag: 8af20907-bf2b-48b1-ba0a-79d06f4620fe
+
 	partition _Measures = m
 		mode: import
 		source =
