@@ -111,16 +111,29 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
 
 **De făcut mai târziu:** `DimDate` acoperă doar 01.01.2026 - 31.12.2026; data de final trebuie făcută dinamică înainte de ianuarie 2027.
 
-### Pasul 2 (Imediat următor): Creare Tabel de Măsuri DAX (`_Measures`)
-1. Creare tabel gol dedicat pentru măsuri (`Enter Data` -> `_Measures`).
-2. **Măsuri de bază (Base Metrics):**
-   - `[Total Trips]`, `[Finished Trips]`, `[Cancelled Trips]`, `[Cancellation Rate %]`
-   - `[Gross Revenue]` (`order_price_ride_price`), `[Net Earnings]` (`order_price_net_earnings`), `[Bolt Commission]`
-   - `[Total Distance KM]` (`ride_distance_km`), `[Total Hours Driven]` (din secunde / 3600)
-3. **Măsuri de eficiență & profitabilitate:**
-   - `[Net Earnings / Hour]`, `[Net Earnings / KM]`, `[Average Fare per Finished Trip]`
-4. **Time Intelligence DAX:**
-   - `[Net Earnings WoW %]` (Week over Week), `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`
+### Pasul 2 (în lucru): Măsuri DAX în tabelul `_Measures`
+
+#### 2A ✅ Tabelul de măsuri și volumul (30.11.2026)
+- `Home` -> `Enter data` -> tabel `_Measures`; după prima măsură, coloana `Column1` a fost ștearsă, iar Power BI îl tratează ca tabel de măsuri (iconiță de calculator, primul în panoul *Data*).
+- **Decizie de business:** `FactTrips` conține **toate comenzile primite** (inclusiv refuzate / fără răspuns), nu doar cursele. De aceea măsura de bază se numește `[Total Orders]`, nu `[Total Trips]`.
+- `[Total Orders]` = `COUNTROWS ( FactTrips )` · `[Finished Trips]` = `CALCULATE ( [Total Orders], FactTrips[order_status] = "finished" )`.
+
+#### 2B ✅ Acceptare și anulări (30.11.2026)
+- **Decizie de business:** rata de anulare se raportează la **comenzile acceptate**, nu la total (o comandă refuzată nu poate fi anulată).
+- `[Accepted Orders]` = toate comenzile, mai puțin `driver_rejected` și `driver_did_not_respond`.
+- `[Acceptance Rate %]` = `DIVIDE ( [Accepted Orders], [Total Orders] )`.
+- `[Driver Cancellations]` = `driver_cancelled_after_accept` · `[Client Cancellations]` = `client_cancelled` + `client_did_not_show`.
+- `[Cancellation Rate %]` = `DIVIDE ( [Driver Cancellations] + [Client Cancellations] + 0, [Accepted Orders] )`. `+ 0` doar la numărător: o lună fără anulări (ex. februarie) arată 0,0% în loc de BLANK; o lună fără activitate (ex. ianuarie) rămâne BLANK.
+- Formate: numărători `#,0`, procente `0.0%`. `DIVIDE` în loc de `/` (fără erori la împărțirea la zero).
+- Valori la 30.11.2026: 7.554 comenzi · 3.906 acceptate (51,7%) · 3.242 finalizate · 362 anulări șofer · 302 anulări client · 17,0% rată de anulare.
+- **Limitare cunoscută:** 70 din cele 264 `client_cancelled` au fost anulate de client înainte de acceptare; statusul nu face diferența, deci intră în `[Accepted Orders]` (aproximare de ~2%).
+
+#### Următoarele sub-pași
+- **2C Bani:** `[Gross Revenue]` (`order_price_ride_price`), `[Net Earnings]` (`order_price_net_earnings`), `[Bolt Commission]`, bacșiș, `[Average Fare per Finished Trip]`.
+- **2D Timp & distanță:** `[Total Distance KM]` (`ride_distance_km`), `[Total Hours Driven]` (din secunde / 3600).
+- **2E Eficiență:** `[Net Earnings / Hour]`, `[Net Earnings / KM]`. De decis: ora *în cursă* (FactTrips) sau ora *online* (necesită `silver_state_logs` în model).
+- **2F Time Intelligence:** `[Net Earnings WoW %]`, `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`.
+- **2G Organizare:** display folders, descrieri pe măsuri.
 
 ### Pasul 3: Raport & UX/UI (Storytelling Vizual)
 - **Pagina 1: Executive Overview** (KPI Cards mari, evoluție săptămânală a câștigurilor, distribuție Cash vs Card).

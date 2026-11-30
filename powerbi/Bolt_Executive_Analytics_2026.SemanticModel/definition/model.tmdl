@@ -19,11 +19,12 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["FactTrips","Sample File","Parameter1","Transform Sample File","Transform File","DimTime","DimDate"]
+annotation PBI_QueryOrder = ["FactTrips","Sample File","Parameter1","Transform Sample File","Transform File","DimTime","DimDate","_Measures"]
 
 ref table FactTrips
 ref table DimTime
 ref table DimDate
+ref table _Measures
 
 ref cultureInfo en-US
 

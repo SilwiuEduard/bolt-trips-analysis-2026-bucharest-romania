@@ -1,0 +1,75 @@
+table _Measures
+	lineageTag: 7247d477-673c-410a-bbdd-8db6f5d40370
+
+	measure 'Total Orders' =
+			
+			COUNTROWS ( FactTrips )   -- numara toate randurile = toate comenzile primite
+		formatString: #,0
+		lineageTag: 90979322-d3d7-4d18-afd0-03af26eeeddf
+
+	measure 'Finished Trips' =
+			
+			CALCULATE (
+			    [Total Orders],                          -- reutilizez masura de mai sus...
+			    FactTrips[order_status] = "finished"     -- ...dar doar pe comenzile finalizate
+			)
+		formatString: #,0
+		lineageTag: 5142db7d-72b9-4912-91d2-c600c102913b
+
+	measure 'Accepted Orders' =
+			
+			CALCULATE (
+			    [Total Orders],
+			    -- scoat comenzile pe care nu le-am acceptat niciodata
+			    NOT FactTrips[order_status] IN { "driver_rejected", "driver_did_not_respond" }
+			)
+		formatString: #,0
+		lineageTag: babdfde3-b088-4274-a04c-bf9ec48b29d0
+
+	measure 'Acceptance Rate %' =
+			
+			DIVIDE ( [Accepted Orders], [Total Orders] )   -- impart comenzile acceptate la toate comenzile primite
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fd8558bf-47ba-4a16-b8de-715d86ac48c8
+
+	measure 'Driver Cancellations' =
+			
+			CALCULATE (
+			    [Total Orders],
+			    -- pastrez doar comenzile pe care le-am anulat eu dupa ce le-am acceptat
+			    FactTrips[order_status] = "driver_cancelled_after_accept"
+			)
+		formatString: #,0
+		lineageTag: 1ca5ce7a-e486-4a98-b329-2c0342d629de
+
+	measure 'Client Cancellations' =
+			
+			CALCULATE (
+			    [Total Orders],
+			    -- IN = "oricare din lista": pastrez comenzile anulate de client SAU unde clientul nu a venit
+			    FactTrips[order_status] IN { "client_cancelled", "client_did_not_show" }
+			)
+		formatString: #,0
+		lineageTag: e2eb0461-64da-41f1-aed6-f221b2750c32
+
+	measure 'Cancellation Rate %' =
+			
+			DIVIDE (
+			    [Driver Cancellations] + [Client Cancellations] + 0,   -- adun toate anularile; +0 transforma BLANK in 0 cand nu am anulari
+			    [Accepted Orders]                                      -- si le impart la comenzile pe care le-am acceptat
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 730597ff-36ee-43f0-8df6-9a8a5fcd05f1
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
