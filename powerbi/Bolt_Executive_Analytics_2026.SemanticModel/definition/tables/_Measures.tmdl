@@ -107,10 +107,7 @@ table _Measures
 
 	measure 'Avg Net per Finished Trip' =
 			
-			DIVIDE (
-			    CALCULATE ( [Net Earnings], FactTrips[order_status] = "finished" ),   -- castigul meu doar din cursele finalizate
-			    [Finished Trips]                                                      -- impartit la numarul de curse finalizate
-			)
+			DIVIDE ( [Trip Net Earnings], [Finished Trips] )   -- castigul din curse impartit la numarul de curse finalizate
 		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
 		lineageTag: 033faa80-8c4b-4883-b843-f49d926a83f7
 
@@ -161,7 +158,7 @@ table _Measures
 			    ),
 			    3600                                                  -- si le transform in ore
 			)
-		formatString: 0.0
+		formatString: #,0.0
 		lineageTag: c741dc1a-99fe-4571-b700-c9f1ec8e592f
 
 	measure 'Avg Pickup Minutes' =
@@ -175,6 +172,71 @@ table _Measures
 			)
 		formatString: 0.0
 		lineageTag: 8af20907-bf2b-48b1-ba0a-79d06f4620fe
+
+	measure 'Trip Net Earnings' =
+			
+			CALCULATE (
+			    [Net Earnings],                        -- reutilizez castigul net...
+			    FactTrips[order_status] = "finished"   -- ...dar doar din cursele finalizate, fara taxele de anulare
+			)
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: c887a994-3ddd-4076-a9cc-b1401f340dc3
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Total KM' =
+			
+			DIVIDE ( [Trip Net Earnings], [Total KM] )   -- cati lei castig pe fiecare km condus, inclusiv km goi pana la client
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 01ec3e7d-5359-4609-9ecc-5fb7014136bd
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Pickup KM Share %' =
+			
+			DIVIDE ( [Pickup KM], [Total KM] )   -- ce procent din km i-am mers gol, pana la client
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1e52fc97-0724-46c0-9f1c-e882d788b7d3
+
+	measure 'Net per Total Hour' =
+			
+			DIVIDE ( [Trip Net Earnings], [Total Trip Hours] )   -- cati lei castig pe ora in cursa (pickup + drum cu clientul)
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 19f3f60f-e206-49da-ae8b-b7a5f1898eb3
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Ride KM' =
+			
+			DIVIDE ( [Trip Net Earnings], [Ride KM] )   -- cati lei castig pe km mers doar cu clientul in masina
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: ba40d342-38bf-41c4-8502-93c65b11b947
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Ride Hour' =
+			
+			DIVIDE ( [Trip Net Earnings], [Ride Hours] )   -- cati lei castig pe ora cu clientul in masina
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 10fd7d6a-c9d0-42fa-b857-284cdca6c077
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Total Minute' =
+			
+			DIVIDE ( [Trip Net Earnings], [Total Trip Hours] * 60 )   -- transform orele in minute: lei pe minut de cursa, inclusiv pickup
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 939b64c7-0ca7-4085-95dd-2873fbdb17a4
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Ride Minute' =
+			
+			DIVIDE ( [Trip Net Earnings], [Ride Hours] * 60 )   -- lei pe minut cu clientul in masina
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 206e9875-c079-4bd8-82a2-d7f7d373b093
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
 
 	partition _Measures = m
 		mode: import

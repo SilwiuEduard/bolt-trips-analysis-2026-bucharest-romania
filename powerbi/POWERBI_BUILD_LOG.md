@@ -145,7 +145,24 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
 - `[Ride Hours]`, `[Total Trip Hours]` = secunde adunate / 3600 · `[Avg Pickup Minutes]` = secunde de pickup / 60 / `[Finished Trips]`.
 - Valori la 30.11.2026: Ride 18.754,5 km · Pickup 3.769,9 km · Total 22.524,4 km · Ride 767,6 h · Total Trip 933,2 h · pickup mediu 3,1 min.
 - **Limitare cunoscută:** km și timpul până la clienții care au anulat / nu au venit nu sunt incluse (date nesigure pe acele statusuri).
-- **2E Eficiență:** `[Net Earnings / Hour]`, `[Net Earnings / KM]`. De decis: ora *în cursă* (FactTrips) sau ora *online* (necesită `silver_state_logs` în model).
+
+#### 2E-1 ✅ Eficiență pe timpul în cursă (30.11.2026)
+- **Decizie:** raportul are metrici atât pe ora *în cursă* (2E-1, din FactTrips), cât și pe ora *online* (2E-2, din `silver_state_logs`).
+- `[Trip Net Earnings]` = `CALCULATE ( [Net Earnings], finished )`: câștigul doar din curse, ca numărătorul să se refere la aceleași curse ca km / orele (fără cei ~738 lei din taxe de anulare). `[Avg Net per Finished Trip]` a fost simplificată să o refolosească.
+- **Convenție de nume:** *Total* = preluare + cursă (inclusiv drumul gol până la client), *Ride* = doar cu clientul în mașină.
+
+| | Total (preluare + cursă) | Ride (doar cu clientul) |
+|---|---|---|
+| lei/km | `[Net per Total KM]` 3,27 | `[Net per Ride KM]` 3,93 |
+| lei/oră | `[Net per Total Hour]` 78,89 | `[Net per Ride Hour]` 95,91 |
+| lei/min | `[Net per Total Minute]` 1,31 | `[Net per Ride Minute]` 1,60 |
+
+- `[Pickup KM Share %]` = `DIVIDE ( [Pickup KM], [Total KM] )` → 16,7% din km sunt goi.
+- **Regulă:** un raport se calculează ca *sumă / sumă*, nu ca `AVERAGE` pe coloanele per cursă `lei_per_min_total` / `lei_per_km_total` din Silver (media rapoartelor dă 1,42 lei/min și 3,64 lei/km, umflate de cursele scurte cu tarif minim).
+- **Insight pentru Pasul 3:** pe tip de cursă (minute cu clientul), incluzând pickup-ul și așteptarea medie între comenzi (~3,4 min, din state logs 25.02-04.10), cursele sub 10 min aduc ~71 lei/oră, față de ~63 lei/oră peste 30 min, și 3,88 lei/km față de ~3,1.
+
+#### Următoarele sub-pași
+- **2E-2 Eficiență pe ora online:** încărcare `silver_state_logs` ca `FactStateLogs` (chei `StateDate`, `StateHour`, relații către `DimDate` / `DimTime`); `[Online Hours]`, `[Waiting Hours]`, `[Net per Online Hour]`, `[Utilization %]`.
 - **2F Time Intelligence:** `[Net Earnings WoW %]`, `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`.
 - **2G Organizare:** display folders, descrieri pe măsuri.
 
