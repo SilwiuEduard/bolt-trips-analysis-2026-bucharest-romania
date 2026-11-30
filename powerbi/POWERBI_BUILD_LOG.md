@@ -68,9 +68,10 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
   - `TimeOfDay` (Text) - Segmente operaționale specifice București:
     - `Noaptea (00-06)`
     - `Vârf Dimineață (06-10)`
-    - `Zi / Inter-vârf (10-15)`
+    - `Prânz & Zi (10-15)`
     - `Vârf Zi (15-19)`
     - `Seara (19-24)`
+  - `TimeOfDayOrder` (Int64, ascunsă) - Ordinea cronologică a intervalelor (1..5), folosită doar pentru *Sort by Column* pe `TimeOfDay` (altfel intervalele s-ar sorta alfabetic).
   - `IsPeakHour` (Logical) - Marcaj binar ore de vârf (`TRUE` pentru 06-10 și 15-19).
 
 ### 3.2. Dimensiunea Calendaristică Oficială: `DimDate`
@@ -91,19 +92,26 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
 
 ## 4. Foaia de Parcurs (Next Steps / Roadmap)
 
-### Pasul 1 (Imediat următor): Configurare Model View (Relații & Setări)
-1. **Configurare Relații Star Schema:**
-   - `DimDate[Date]` `1` ---> `*` `FactTrips[TripDate]` (Active, Single direction).
-   - `DimTime[Hour]` `1` ---> `*` `FactTrips[TripHour]` (Active, Single direction).
-2. **Dezactivare Auto Date/Time:** Oprirea generării automate a tabelelor interne ascunse de dată pentru optimizarea performanței.
-3. **Marcare Date Table:** Clic dreapta pe `DimDate` -> `Mark as Date Table` pe coloana `Date`.
-4. **Sort by Column:**
-   - `DimDate[MonthName]` sortat după `MonthNumber`.
-   - `DimDate[YearMonth]` sortat după `YearMonthKey`.
-   - `DimDate[DayOfWeekName]` sortat după `DayOfWeekNumber`.
-   - `DimTime[HourLabel]` sortat după `Hour`.
+### Pasul 1 ✅ (finalizat 30.11.2026): Configurare Model View (Relații & Setări)
+1. **Dezactivare Auto Date/Time:** `File` -> `Options and settings` -> `Options` -> *CURRENT FILE* -> `Data Load` -> debifat *Auto date/time*.
+   - Rezultat: au dispărut cele 11 tabele ascunse `LocalDateTable_*` + `DateTableTemplate_*` (câte una pe fiecare coloană de dată) și relațiile lor automate. În `model.tmdl`: `__PBI_TimeIntelligenceEnabled = 0`.
+2. **Relații Star Schema** (Model view, drag & drop din tabelul de fapte peste dimensiune):
+   - `FactTrips[TripDate]` `*` ---> `1` `DimDate[Date]` (Many to one, Single, Active).
+   - `FactTrips[TripHour]` `*` ---> `1` `DimTime[Hour]` (Many to one, Single, Active).
+   - În `relationships.tmdl` apar doar `fromColumn` / `toColumn`: *:1 și Single sunt valorile implicite, TMDL nu le mai scrie.
+3. **Marcare Date Table:** panoul *Data* -> clic dreapta pe `DimDate` -> `Mark as date table` -> coloana `Date` (validare: unică, fără goluri, tip Date). În TMDL: `dataCategory: Time` pe tabel și `isKey` pe `Date`.
+4. **Sort by Column** (`Column tools` -> `Sort by column`):
+   - `DimDate[MonthName]`, `DimDate[MonthShort]` -> `MonthNumber`.
+   - `DimDate[YearMonth]` -> `YearMonthKey`.
+   - `DimDate[DayOfWeekName]`, `DimDate[DayOfWeekShort]` -> `DayOfWeekNumber`.
+   - `DimTime[HourLabel]` -> `Hour`.
+   - `DimTime[TimeOfDay]` -> `TimeOfDayOrder` (coloană nouă adăugată în Power Query; eticheta 10-15 corectată în `Prânz & Zi (10-15)`).
+5. **Summarization = Don't summarize** pe coloanele numerice din dimensiuni (`Year`, `MonthNumber`, `WeekNumber`, `DayOfWeekNumber`, `YearMonthKey`, `Hour`, `TimeOfDayOrder`): sunt etichete, nu cantități de adunat.
+6. **Ascunse în report view:** `FactTrips[TripDate]`, `FactTrips[TripHour]` (filtrarea se face din dimensiuni) și `DimTime[TimeOfDayOrder]` (coloană ajutătoare).
 
-### Pasul 2: Creare Tabel de Măsuri DAX (`_Measures`)
+**De făcut mai târziu:** `DimDate` acoperă doar 01.01.2026 - 31.12.2026; data de final trebuie făcută dinamică înainte de ianuarie 2027.
+
+### Pasul 2 (Imediat următor): Creare Tabel de Măsuri DAX (`_Measures`)
 1. Creare tabel gol dedicat pentru măsuri (`Enter Data` -> `_Measures`).
 2. **Măsuri de bază (Base Metrics):**
    - `[Total Trips]`, `[Finished Trips]`, `[Cancelled Trips]`, `[Cancellation Rate %]`

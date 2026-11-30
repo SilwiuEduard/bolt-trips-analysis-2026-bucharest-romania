@@ -288,11 +288,6 @@ table FactTrips
 		summarizeBy: none
 		sourceColumn: order_created_datetime
 
-		variation Variation
-			isDefault
-			relationship: bc83b52b-f96b-43da-ad05-a738c48dbbc9
-			defaultHierarchy: LocalDateTable_2c29a1d0-e218-4330-82e2-260fa1291e82.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column order_accepted_datetime
@@ -301,11 +296,6 @@ table FactTrips
 		lineageTag: 9ed2a858-a601-4b35-b61e-d921418c1603
 		summarizeBy: none
 		sourceColumn: order_accepted_datetime
-
-		variation Variation
-			isDefault
-			relationship: c92f6621-354e-4332-b889-a902c11abb85
-			defaultHierarchy: LocalDateTable_35e24bfe-3385-4031-9b48-1707eb6693cf.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -316,11 +306,6 @@ table FactTrips
 		summarizeBy: none
 		sourceColumn: order_pickup_datetime
 
-		variation Variation
-			isDefault
-			relationship: 53b00f90-2838-436b-89c8-0c03e953f937
-			defaultHierarchy: LocalDateTable_e51cb7ca-9487-4ef6-b3fb-3cd7f6fb2e07.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column order_drop_off_datetime
@@ -329,11 +314,6 @@ table FactTrips
 		lineageTag: add8a448-43b0-4b77-956c-b382f7bd41e7
 		summarizeBy: none
 		sourceColumn: order_drop_off_datetime
-
-		variation Variation
-			isDefault
-			relationship: 2714314f-64aa-48ef-b683-88dbc90d23cf
-			defaultHierarchy: LocalDateTable_13c1465e-982b-47b0-9ab6-a262b34b8502.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -344,11 +324,6 @@ table FactTrips
 		summarizeBy: none
 		sourceColumn: order_finished_datetime
 
-		variation Variation
-			isDefault
-			relationship: cf477444-1091-4c55-b334-d2962391c7e9
-			defaultHierarchy: LocalDateTable_acadfee5-00bf-4977-9474-6c48892ea74e.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column order_cancelled_datetime
@@ -357,11 +332,6 @@ table FactTrips
 		lineageTag: 18ca8608-07a8-4f97-a550-045d5a152048
 		summarizeBy: none
 		sourceColumn: order_cancelled_datetime
-
-		variation Variation
-			isDefault
-			relationship: 91ae4762-19fc-4aa8-ba16-beea02cf8287
-			defaultHierarchy: LocalDateTable_73ca9758-2471-436b-9bc2-1a990d61e135.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -372,11 +342,6 @@ table FactTrips
 		summarizeBy: none
 		sourceColumn: order_no_show_datetime
 
-		variation Variation
-			isDefault
-			relationship: 30842ddf-c39d-412c-bf66-c8697d5e5bb8
-			defaultHierarchy: LocalDateTable_c9f7c695-3a5e-4a1d-ae01-2eb8c5bf4828.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column payment_confirmed_datetime
@@ -385,11 +350,6 @@ table FactTrips
 		lineageTag: b8f14161-e257-46c1-bc47-21322fe83e0b
 		summarizeBy: none
 		sourceColumn: payment_confirmed_datetime
-
-		variation Variation
-			isDefault
-			relationship: 7dde7041-c7c6-4c69-8038-8922c4349297
-			defaultHierarchy: LocalDateTable_6aae9693-404c-4d72-94ed-09f9c766a7b8.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -400,24 +360,17 @@ table FactTrips
 		summarizeBy: none
 		sourceColumn: ingestion_datetime
 
-		variation Variation
-			isDefault
-			relationship: e3003ff3-e8df-49ff-9e50-dd7615a2ae7b
-			defaultHierarchy: LocalDateTable_abe0e636-65ee-48e6-93cd-64914576e9a5.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column TripDate
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 83f4b2e8-17df-422d-872c-32c4ff98d2b5
 		summarizeBy: none
 		sourceColumn: TripDate
 
-		variation Variation
-			isDefault
-			relationship: 964cb8e0-62cd-47d7-9415-0e99a0d549d4
-			defaultHierarchy: LocalDateTable_5fba1707-8e25-44f1-9969-58d210e50c57.'Date Hierarchy'
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -425,10 +378,13 @@ table FactTrips
 
 	column TripHour
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 29a13416-cf9d-4b4f-a75c-eacdffd2a3a4
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: TripHour
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

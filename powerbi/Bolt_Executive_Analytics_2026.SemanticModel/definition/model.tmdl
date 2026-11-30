@@ -15,27 +15,15 @@ queryGroup 'Transform File from FactTrips\Helper Queries'
 
 	annotation PBI_QueryGroupOrder = 0
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
 annotation PBI_QueryOrder = ["FactTrips","Sample File","Parameter1","Transform Sample File","Transform File","DimTime","DimDate"]
 
 ref table FactTrips
-ref table DateTableTemplate_05063318-2641-4317-8b64-563a78f16599
-ref table LocalDateTable_2c29a1d0-e218-4330-82e2-260fa1291e82
-ref table LocalDateTable_35e24bfe-3385-4031-9b48-1707eb6693cf
-ref table LocalDateTable_e51cb7ca-9487-4ef6-b3fb-3cd7f6fb2e07
-ref table LocalDateTable_13c1465e-982b-47b0-9ab6-a262b34b8502
-ref table LocalDateTable_acadfee5-00bf-4977-9474-6c48892ea74e
-ref table LocalDateTable_73ca9758-2471-436b-9bc2-1a990d61e135
-ref table LocalDateTable_c9f7c695-3a5e-4a1d-ae01-2eb8c5bf4828
-ref table LocalDateTable_6aae9693-404c-4d72-94ed-09f9c766a7b8
-ref table LocalDateTable_abe0e636-65ee-48e6-93cd-64914576e9a5
-ref table LocalDateTable_5fba1707-8e25-44f1-9969-58d210e50c57
 ref table DimTime
 ref table DimDate
-ref table LocalDateTable_f5876427-4d4b-4fae-bc86-f3c89c9c1562
 
 ref cultureInfo en-US
 

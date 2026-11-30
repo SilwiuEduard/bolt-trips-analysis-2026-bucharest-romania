@@ -1,17 +1,14 @@
 table DimDate
 	lineageTag: 4b2b3246-e91e-40e2-acba-67a4c9db1fd5
+	dataCategory: Time
 
 	column Date
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: d50f7756-ad12-4d8e-80a9-0ed0fd65dae8
 		summarizeBy: none
 		sourceColumn: Date
-
-		variation Variation
-			isDefault
-			relationship: 3fba7c5e-30c6-4c56-be07-4a78984c069e
-			defaultHierarchy: LocalDateTable_f5876427-4d4b-4fae-bc86-f3c89c9c1562.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -21,25 +18,28 @@ table DimDate
 		dataType: int64
 		formatString: 0
 		lineageTag: da4747f8-61f7-46aa-be28-b74d46193437
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column MonthNumber
 		dataType: int64
 		formatString: 0
 		lineageTag: a71c1d29-5433-46d1-94ef-97089a08f3cc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: MonthNumber
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column MonthName
 		dataType: string
 		lineageTag: cc667490-7021-4266-8a6b-35d23e8d9419
 		summarizeBy: none
 		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -48,6 +48,9 @@ table DimDate
 		lineageTag: 6b0898f1-8f08-4b53-a32c-f5341bed32cf
 		summarizeBy: none
 		sourceColumn: MonthShort
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -55,16 +58,19 @@ table DimDate
 		dataType: int64
 		formatString: 0
 		lineageTag: 0446dfaa-0e6b-4dd4-bcb8-8fc19c8150c0
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: YearMonthKey
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column YearMonth
 		dataType: string
 		lineageTag: b2724c7d-5a73-4e30-9878-bfe0c9c5ed82
 		summarizeBy: none
 		sourceColumn: YearMonth
+		sortByColumn: YearMonthKey
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -72,10 +78,10 @@ table DimDate
 		dataType: int64
 		formatString: 0
 		lineageTag: 7173d63c-a05a-4a48-88f2-efc89de89f25
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: WeekNumber
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column WeekLabel
 		dataType: string
@@ -89,16 +95,19 @@ table DimDate
 		dataType: int64
 		formatString: 0
 		lineageTag: 94528e75-2065-4f61-a4f8-181f73bac902
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: DayOfWeekNumber
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column DayOfWeekName
 		dataType: string
 		lineageTag: fd17dae8-a814-4174-a78d-37ee9c03eb12
 		summarizeBy: none
 		sourceColumn: DayOfWeekName
+		sortByColumn: DayOfWeekNumber
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -107,6 +116,9 @@ table DimDate
 		lineageTag: e6d0e5a0-d862-42aa-8508-4782042e3587
 		summarizeBy: none
 		sourceColumn: DayOfWeekShort
+		sortByColumn: DayOfWeekNumber
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

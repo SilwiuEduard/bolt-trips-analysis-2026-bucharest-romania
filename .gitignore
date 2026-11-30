@@ -5,3 +5,9 @@ data_bronze_v2/
 *.json
 *.parquet
 __pycache__/
+
+# Power BI Project (PBIP): report/model definitions are JSON and must be versioned
+!powerbi/**/*.json
+# Local-only PBIP files (data cache and per-user settings)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

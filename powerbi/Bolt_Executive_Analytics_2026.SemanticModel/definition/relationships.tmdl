@@ -1,55 +1,8 @@
-relationship bc83b52b-f96b-43da-ad05-a738c48dbbc9
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_created_datetime
-	toColumn: LocalDateTable_2c29a1d0-e218-4330-82e2-260fa1291e82.Date
-
-relationship c92f6621-354e-4332-b889-a902c11abb85
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_accepted_datetime
-	toColumn: LocalDateTable_35e24bfe-3385-4031-9b48-1707eb6693cf.Date
-
-relationship 53b00f90-2838-436b-89c8-0c03e953f937
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_pickup_datetime
-	toColumn: LocalDateTable_e51cb7ca-9487-4ef6-b3fb-3cd7f6fb2e07.Date
-
-relationship 2714314f-64aa-48ef-b683-88dbc90d23cf
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_drop_off_datetime
-	toColumn: LocalDateTable_13c1465e-982b-47b0-9ab6-a262b34b8502.Date
-
-relationship cf477444-1091-4c55-b334-d2962391c7e9
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_finished_datetime
-	toColumn: LocalDateTable_acadfee5-00bf-4977-9474-6c48892ea74e.Date
-
-relationship 91ae4762-19fc-4aa8-ba16-beea02cf8287
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_cancelled_datetime
-	toColumn: LocalDateTable_73ca9758-2471-436b-9bc2-1a990d61e135.Date
-
-relationship 30842ddf-c39d-412c-bf66-c8697d5e5bb8
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.order_no_show_datetime
-	toColumn: LocalDateTable_c9f7c695-3a5e-4a1d-ae01-2eb8c5bf4828.Date
-
-relationship 7dde7041-c7c6-4c69-8038-8922c4349297
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.payment_confirmed_datetime
-	toColumn: LocalDateTable_6aae9693-404c-4d72-94ed-09f9c766a7b8.Date
-
-relationship e3003ff3-e8df-49ff-9e50-dd7615a2ae7b
-	joinOnDateBehavior: datePartOnly
-	fromColumn: FactTrips.ingestion_datetime
-	toColumn: LocalDateTable_abe0e636-65ee-48e6-93cd-64914576e9a5.Date
-
-relationship 964cb8e0-62cd-47d7-9415-0e99a0d549d4
-	joinOnDateBehavior: datePartOnly
+relationship 4818380a-1c91-52ff-4195-bfe625a05a31
 	fromColumn: FactTrips.TripDate
-	toColumn: LocalDateTable_5fba1707-8e25-44f1-9969-58d210e50c57.Date
+	toColumn: DimDate.Date
 
-relationship 3fba7c5e-30c6-4c56-be07-4a78984c069e
-	joinOnDateBehavior: datePartOnly
-	fromColumn: DimDate.Date
-	toColumn: LocalDateTable_f5876427-4d4b-4fae-bc86-f3c89c9c1562.Date
+relationship 2a74aae7-148a-ca0c-b313-7179d93e8631
+	fromColumn: FactTrips.TripHour
+	toColumn: DimTime.Hour
 
