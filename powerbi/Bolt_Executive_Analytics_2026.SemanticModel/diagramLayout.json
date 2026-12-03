@@ -5,16 +5,42 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 0
+        "y": 24.80426392902249
       },
       "nodes": [
         {
           "location": {
-            "x": 0,
-            "y": 194.48797431896756
+            "x": 201.53464005516207,
+            "y": 274.11529713796517
           },
           "nodeIndex": "DimDate",
           "nodeLineageTag": "4b2b3246-e91e-40e2-acba-67a4c9db1fd5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1093.4479352391356,
+            "y": 324.88729769624842
+          },
+          "nodeIndex": "DimTime",
+          "nodeLineageTag": "3394baad-13c2-4125-a9ae-ec82df75b992",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 624.36929406740683,
+            "y": 501.80995394162659
+          },
+          "nodeIndex": "FactTrips",
+          "nodeLineageTag": "087b9336-8e08-4ff9-89cf-2aeb9f279f8e",
           "size": {
             "height": 300,
             "width": 234
@@ -23,34 +49,8 @@
         },
         {
           "location": {
-            "x": 766.48264507971192,
-            "y": 263.5813057913565
-          },
-          "nodeIndex": "DimTime",
-          "nodeLineageTag": "3394baad-13c2-4125-a9ae-ec82df75b992",
-          "size": {
-            "height": 176,
-            "width": 234
-          },
-          "zIndex": 1
-        },
-        {
-          "location": {
-            "x": 374.91732700612238,
-            "y": 463.053292392557
-          },
-          "nodeIndex": "FactTrips",
-          "nodeLineageTag": "087b9336-8e08-4ff9-89cf-2aeb9f279f8e",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 2
-        },
-        {
-          "location": {
-            "x": 897.69405652343994,
-            "y": 66.2931421482703
+            "x": 985.07271165225143,
+            "y": 45.8578115133063
           },
           "nodeIndex": "_Measures",
           "nodeLineageTag": "7247d477-673c-410a-bbdd-8db6f5d40370",
@@ -58,12 +58,12 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 388.09606587743104,
-            "y": 32.4146623864946
+            "x": 614.9987025828932,
+            "y": 4.9326660153361246
           },
           "nodeIndex": "FactStateLogs",
           "nodeLineageTag": "91848630-1247-4d3a-b83f-e6c460df7040",
@@ -71,7 +71,20 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 22.934681926410576
+          },
+          "nodeIndex": "FactCampaigns",
+          "nodeLineageTag": "6a6c20b5-cba6-40fd-a43b-173d204131bf",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
         }
       ],
       "name": "All tables",

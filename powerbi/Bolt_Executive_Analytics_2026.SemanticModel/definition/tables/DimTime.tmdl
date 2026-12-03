@@ -51,7 +51,7 @@ table DimTime
 
 		changedProperty = IsHidden
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition DimTime = m
 		mode: import

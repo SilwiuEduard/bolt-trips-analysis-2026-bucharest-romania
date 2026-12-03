@@ -58,6 +58,51 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
      `Time.Hour( DateTime.Time( if [order_finished_datetime] <> null then [order_finished_datetime] else [order_created_datetime] ) )`
      _Rol:_ Cheie numerică de la 0 la 23 pentru relația cu `DimTime` (analize orare, rush hours).
 
+### 2.3. Tabel de fapte introdus manual: `FactCampaigns` (bonusuri din campanii)
+
+Bonusurile din campaniile Bolt (ex. X curse într-un interval → o sumă fixă) nu vin prin API-ul de comenzi (vezi L9), așa că le notez manual.
+
+**Fișierul sursă:** `data/data_manual/bolt_campaigns.csv` (sursa de adevăr, versionată în git).
+
+| Coloană        | Tip     | Exemplu      | Regulă                                                                 |
+| -------------- | ------- | ------------ | ---------------------------------------------------------------------- |
+| `CampaignDate` | Date    | `2026-11-28` | Ziua în care am câștigat bonusul; format `yyyy-MM-dd`.                 |
+| `CampaignName` | Text    | (opțional)   | Numele campaniei, dacă îl știu.                                        |
+| `BonusAmount`  | Decimal | `96.00`      | Suma primită în acea zi; mai multe campanii în aceeași zi = suma lor.  |
+| `Notes`        | Text    | (opțional)   | Detalii.                                                               |
+
+- **Grain:** 1 rând = 1 zi cu bonus. Zilele fără bonus nu au rând (nu 0).
+- **Editare:** în Notepad / VS Code. Excel (Windows `en-US`) păstrează virgula, dar la salvare rescrie datele în formatul regional (`28-Nov-26`), pe care Power Query nu îl mai citește corect.
+- **Actualizare:** adaug rândurile noi în fișier → Azure Portal → Storage account `bolttrips` → Containers → `silver` → **Upload** (bifat _Overwrite if files already exist_) → Refresh în Power BI.
+
+**Conectare în Power BI (pașii din interfață):**
+
+1. `Home` -> `Get Data` -> `More...` -> `Azure Blob Storage` -> `bolttrips` (cheia e deja salvată de la `FactTrips`).
+2. **Navigator:** bifat containerul `silver` -> **`Transform Data`**.
+3. Query-ul redenumit în **`FactCampaigns`**.
+4. Pe coloana `Name`: filtru doar pe `bolt_campaigns.csv`.
+5. Clic pe **`Binary`** din coloana `Content` (un singur fișier, deci fără _Combine Files_): Power Query creează pașii de import CSV și promovare header. La ⚙️ pe pasul de import: Delimiter `Comma`, Encoding `65001: Unicode (UTF-8)`.
+6. Tipuri: clic dreapta pe header -> `Change Type` -> `Using Locale...` -> `CampaignDate` = **Date**, `BonusAmount` = **Decimal Number**, ambele cu locale **English (United States)** (citește `yyyy-MM-dd` și punctul zecimal); `CampaignName`, `Notes` = Text.
+7. Pe coloana `CampaignDate`: filtru -> **Remove Empty** (scot rândurile goale rămase la finalul fișierului).
+8. `Close & Apply`. În Model view: relația `FactCampaigns[CampaignDate]` \*:1 `DimDate[Date]`, **Single**.
+
+**Codul M final** (echivalentul pașilor de mai sus, scris compact):
+
+```m
+let
+    Source = AzureStorage.Blobs("bolttrips"),
+    silver = Source{[Name = "silver"]}[Data],
+    CampaignsFile = silver{[Name = "bolt_campaigns.csv"]}[Content],
+    Imported = Table.PromoteHeaders(Csv.Document(CampaignsFile, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+    #"Changed Type" = Table.TransformColumnTypes(Imported, {{"CampaignDate", type date}, {"CampaignName", type text}, {"BonusAmount", type number}, {"Notes", type text}}, "en-US"),
+    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each [CampaignDate] <> null)
+in
+    #"Removed Blank Rows"
+```
+
+- **Validare la încărcare:** o dată invalidă (ex. `2026-11-31`) devine _Error_ la `Changed Type`, iar filtrul de la ultimul pas oprește refresh-ul cu eroare. Greșeala se vede imediat, nu dispare în tăcere.
+- Prima încărcare (03.12.2026): 45 de zile cu bonus, 05.03 - 01.12, total **6.229 lei** (+8,4% peste Net Earnings).
+
 ---
 
 ## 3. Construirea Modelului Dimensional (Star Schema)
@@ -182,10 +227,29 @@ Acest document consemnează toți pașii de arhitectură, transformare a datelor
 - Valori la 03.12.2026 (date până la 29.11): Waiting 185,9 h · Order 968,0 h · Busy 22,9 h · Online 1.176,8 h · Utilization 82,3% · 63,19 lei/oră online · 1,05 lei/minut online. Verificate pe luni într-un tabel de control (DimDate filtrează corect ambele tabele de fapte).
 - **Insight pentru Pasul 3:** lei/oră online a crescut de la 45,63 (februarie) și 50,46 (martie) la 73,16 (octombrie) și 71,69 (noiembrie), cu Utilization stabil între 80% și 86%. Creșterea nu vine din mai puțin timp mort, ci din câștig mai mare pe ora de lucru.
 
+#### 2F ✅ Time Intelligence
+
+- **2F-1:** coloana `DimDate[WeekStart] = Date.StartOfWeek([Date], Day.Monday)` (tip Date). DAX nu are unitatea `WEEK`; data de luni identifică unic săptămâna și se sortează corect și peste schimbarea de an. Săptămâna începe luni, ca extracția din Bolt.
+- **Comparații doar pe măsurile care spun povestea:** `[Net Earnings]` (banii) și `[Net per Online Hour]` (eficiența). Net = Ore online × Lei/oră, deci orice variație se explică prin volum sau prin eficiență (ex. iulie: -34% câștig, dar doar -3,2% eficiență = am lucrat mai puțin, nu mai prost).
+- **2F-2 MoM:** `[... PM] = CALCULATE ( [...], DATEADD ( DimDate[Date], -1, MONTH ) )`, `[... MoM %] = DIVIDE ( curent - anterior, anterior )`.
+- **2F-3 WoW:** `[... PW]` cu `DATEADD ( DimDate[Date], -7, DAY )`, `[... WoW %]`.
+- **Protecție BLANK:** PM / PW și MoM % / WoW % întorc BLANK când perioada curentă nu are date (`IF ( ISBLANK ( ... ), BLANK (), ... )`). Fără ea, decembrie apărea cu -100% și săptămânile fără activitate (17.08) sau de după ultima extracție (30.11) rămâneau în tabele doar prin valoarea anterioară.
+- **2F-4 `[Net Earnings 7D Avg]`:** `DATESINPERIOD ( DimDate[Date], ziua, -7, DAY )` împărțit la **7 zile calendaristice** (decizie: zilele libere contează ca 0, ca media să arate cât produc în realitate pe zi). Afișat doar când fereastra e complet în perioada cu curse (`REMOVEFILTERS ()` pe `FactTrips[TripDate]` pentru prima / ultima zi), deci primul rând e 03.03, ultimul 29.11.
+- Valori verificate în tabele de control pe luni, săptămâni și zile (ex. martie +695,8% MoM pe Net, umflat de februarie cu doar 5 zile de lucru; 12.10 cea mai bună săptămână, 85,61 lei/oră online; 20.11 cea mai mare medie pe 7 zile, 418,42 lei/zi).
+- **Capcane întâlnite:** rândul Total la MoM / WoW compară perioada cu ea însăși (0%) și nu are sens; un click pe un rând dintr-un tabel filtrează celelalte vizuale de pe pagină (cross-filtering).
+
+#### 2E-3 ✅ Bonusuri din campanii (`FactCampaigns`, vezi 2.3)
+
+- Relație `FactCampaigns[CampaignDate]` \*:1 `DimDate[Date]`, **Single** (pe _Both_, orice coloană din FactCampaigns ar fi filtrat cursele doar la zilele cu bonus).
+- `[Campaign Bonus]` = `SUM ( FactCampaigns[BonusAmount] )` · `[Total Earnings]` = `[Net Earnings] + [Campaign Bonus]` (câștigul real) · `[Bonus Share %]` (cu `+0`, ca lunile fără bonus să arate 0%) · `[Total per Online Hour]`.
+- Bonusul se împarte doar la orele **online**, nu la km / orele în cursă: e plătit pentru activitate, nu pe cursă.
+- Comparații în timp și pe câștigul real: `[Total Earnings PM]`, `[Total Earnings MoM %]`, `[Total Earnings PW]`, `[Total Earnings WoW %]`, `[Total Earnings 7D Avg]` (fereastra tot după zilele cu curse, vezi L10).
+- Valori la 03.12.2026 (feb - nov): Net 74.361 lei + Bonus 6.229 lei = **Total 80.590 lei**, Bonus Share 7,7%, **68,48 lei/oră online** real (față de 63,19 fără bonus). Reconciliat cu fleet.bolt.eu: diferență +102 lei (0,13%), vezi L11.
+- **Insight pentru Pasul 3:** martie are 21,1% din venit din bonusuri (bonusuri de bun venit). Fără bonus, eficiența crește de la 50,46 la 71,69 lei/oră online (martie → noiembrie, +42%); cu bonus, de la 63,96 la 78,95 (+23%). Progresul ca șofer se vede pe Net; venitul real pe Total.
+
 #### Următoarele sub-pași
 
-- **2F Time Intelligence:** `[Net Earnings WoW %]`, `[Net Earnings MoM %]`, `[Rolling 7-Day Average]`.
-- **2G Organizare:** display folders, descrieri pe măsuri.
+- **2G Organizare:** display folders, descrieri pe măsuri, ascunderea coloanelor numerice din tabelele de fapte, _Discourage implicit measures_; de discutat **Calculation Groups** pentru comparațiile în timp (PM / MoM / PW / WoW se repetă acum pe 3 măsuri).
 
 ### Pasul 3: Raport & UX/UI (Storytelling Vizual)
 
@@ -209,4 +273,6 @@ Aproximări și puncte slabe asumate conștient. Fiecare are impactul estimat ș
 | L6  | Ultima stare a fiecărui șofer nu are durată (`secunde_in_stare` = `LEAD(created) - created` e gol).                                                                                                                           | `FactStateLogs`                                    | Ultima sesiune din export nu e numărată.                                           | Neglijabil (un singur rând).                                               |
 | L7  | Așteptarea medie între comenzi (~3,4 min) e o medie pe toate cursele, nu pe tipul de cursă.                                                                                                                                   | Insight-ul din 2E-1 (lei/oră real pe tip de cursă) | Cursele lungi care te lasă departe pot avea o așteptare mai mare decât media.      | Legarea fiecărei curse de starea `waiting_orders` care urmează după ea.    |
 | L8  | Pauzele `busy` de o oră sau mai mult sunt considerate aplicație uitată pe pauză și sunt excluse din orele online (un singur caz: 18.10, 7,75 h).                                                                               | `[Busy Hours]`, `[Online Hours]`                   | Fără prag, octombrie ar avea 7,75 h online în plus și lei/oră online mai mic.      | Ajustarea pragului din `VAR MaxPauseSeconds` dacă apar pauze reale mai lungi. |
-| L9  | **Campaniile / bonusurile Bolt** (ex. X curse într-un interval de timp → o sumă fixă) nu apar în API-ul de comenzi; câștigul net conține doar banii pe cursă, taxele de anulare și bacșișul.                              | `[Net Earnings]` și toate măsurile lei/km, lei/oră | Câștigul real și lei/oră sunt **subestimate** în săptămânile cu campanii.          | Import separat al bonusurilor (din rapoartele Bolt sau manual) ca tabel de fapte legat de `DimDate`. |
+| L9  | **Campaniile / bonusurile Bolt** (ex. X curse într-un interval de timp → o sumă fixă) nu apar în API-ul de comenzi; câștigul net conține doar banii pe cursă, taxele de anulare și bacșișul.                              | `[Net Earnings]` și toate măsurile lei/km, lei/oră | Câștigul real și lei/oră sunt **subestimate** în săptămânile cu campanii.          | **Rezolvat parțial:** bonusurile sunt notate manual în `FactCampaigns` (secțiunea 2.3); rămâne riscul de eroare umană la introducere. |
+| L10 | Sursele au date până la zile diferite: cursele vin săptămânal (luni, pentru săptămâna trecută), bonusurile sunt notate manual până azi.                                                                                    | `[Total Earnings]`, `[Bonus Share %]`              | Perioada cea mai recentă e incompletă (ex. decembrie: 78 lei bonus, 0 curse, Bonus Share 100%). | Compararea doar a perioadelor încheiate; o dată „date complete până la” afișată în raport. |
+| L11 | Reconciliere cu fleet.bolt.eu (venit total pe luni, feb - nov): raportul are **80.512 lei**, Bolt **80.614 lei**, diferență **+102 lei (0,13%)**; pe lună între -6 și +48 lei.                                          | `[Total Earnings]`                                 | Neglijabil. Cauze probabile: ajustări / decontări care nu apar în API-ul de comenzi, atribuirea la lună (ora finalizării vs data plății). | Acceptat. Diferențele lunare se pot reverifica la fiecare lună încheiată. |

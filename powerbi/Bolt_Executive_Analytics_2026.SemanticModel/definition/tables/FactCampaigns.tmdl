@@ -1,0 +1,62 @@
+table FactCampaigns
+	lineageTag: 6a6c20b5-cba6-40fd-a43b-173d204131bf
+
+	column CampaignDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3a4af67a-ce36-4deb-8959-345816788b06
+		summarizeBy: none
+		sourceColumn: CampaignDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CampaignName
+		dataType: string
+		lineageTag: 09f1d967-7b0f-45d6-92e8-7ea9a1db13f3
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BonusAmount
+		dataType: double
+		lineageTag: ca6f05df-e20a-4708-bcaf-fce7bfd84cd9
+		summarizeBy: sum
+		sourceColumn: BonusAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Notes
+		dataType: string
+		lineageTag: e7597aa7-1aa4-4f1f-9f9c-a2c16bd2bbf6
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCampaigns = m
+		mode: import
+		source =
+				let
+				    // ma conectez la contul Azure Storage si intru in containerul silver
+				    Source = AzureStorage.Blobs("bolttrips"),
+				    silver = Source{[Name = "silver"]}[Data],
+				    // iau fisierul cu bonusurile din campanii, notate de mine
+				    CampaignsFile = silver{[Name = "bolt_campaigns.csv"]}[Content],
+				    // il citesc ca CSV (UTF-8, separator virgula) si folosesc primul rand ca header
+				    Imported = Table.PromoteHeaders(Csv.Document(CampaignsFile, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    // setez tipurile; "en-US" ca sa citesc corect data yyyy-MM-dd si punctul zecimal
+				    #"Changed Type" = Table.TransformColumnTypes(Imported, {{"CampaignDate", type date}, {"CampaignName", type text}, {"BonusAmount", type number}, {"Notes", type text}}, "en-US"),
+				    // scot randurile fara data (ex. un rand gol ramas la finalul fisierului)
+				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each [CampaignDate] <> null)
+				in
+				    #"Removed Blank Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

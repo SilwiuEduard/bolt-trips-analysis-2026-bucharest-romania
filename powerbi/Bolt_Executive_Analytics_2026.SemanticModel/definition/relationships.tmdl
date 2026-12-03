@@ -14,3 +14,7 @@ relationship 4760bf2e-3640-3e08-f6ca-f3e17fe2ccbd
 	fromColumn: FactStateLogs.StateHour
 	toColumn: DimTime.Hour
 
+relationship ed8e368a-ebdf-877e-4119-74e6b4d5d410
+	fromColumn: FactCampaigns.CampaignDate
+	toColumn: DimDate.Date
+

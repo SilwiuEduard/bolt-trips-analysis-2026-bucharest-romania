@@ -305,6 +305,231 @@ table _Measures
 		formatString: #,0.0
 		lineageTag: 6cd5595d-72ca-4ba2-8681-8daf85037d9b
 
+	measure 'Net Earnings PM' =
+			
+			IF (
+			    ISBLANK ( [Net Earnings] ),                                       -- daca in perioada curenta nu am date...
+			    BLANK (),                                                         -- ...nu afisez nici valoarea anterioara
+			    CALCULATE ( [Net Earnings], DATEADD ( DimDate[Date], -1, MONTH ) ) -- altfel iau castigul din luna anterioara
+			)
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: 169089e4-0f0b-48c5-b087-13692eb16e02
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net Earnings MoM %' =
+			
+			VAR CurrentValue = [Net Earnings]        -- castigul din perioada curenta
+			VAR PreviousValue = [Net Earnings PM]    -- castigul din luna anterioara
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue ),                                -- daca luna asta nu am date...
+			        BLANK (),                                                -- ...nu afisez nimic
+			        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )   -- altfel calculez cresterea fata de luna anterioara
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 92240508-15ba-4a53-b63b-bfdb388102f4
+
+	measure 'Net per Online Hour PM' =
+			
+			IF (
+			    ISBLANK ( [Net per Online Hour] ),                                       -- daca in perioada curenta nu am date, nu afisez nimic
+			    BLANK (),
+			    CALCULATE ( [Net per Online Hour], DATEADD ( DimDate[Date], -1, MONTH ) ) -- eficienta din luna anterioara
+			)
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: d7615006-f35b-4692-862f-d62747d81153
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Online Hour MoM %' =
+			
+			VAR CurrentValue = [Net per Online Hour]
+			VAR PreviousValue = [Net per Online Hour PM]
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue ),                                -- daca luna asta nu am date, nu afisez nimic
+			        BLANK (),
+			        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )   -- cu cat s-a schimbat eficienta fata de luna anterioara
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 923c07dc-0ae4-4cbb-858c-3291abf66c18
+
+	measure 'Net Earnings PW' =
+			
+			IF (
+			    ISBLANK ( [Net Earnings] ),                                     -- daca in perioada curenta nu am date, nu afisez nimic
+			    BLANK (),
+			    CALCULATE ( [Net Earnings], DATEADD ( DimDate[Date], -7, DAY ) ) -- castigul din saptamana anterioara
+			)
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: 14a1671d-5807-4f28-b97c-c2cb8d52040d
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net Earnings WoW %' =
+			
+			VAR CurrentValue = [Net Earnings]        -- castigul din saptamana curenta
+			VAR PreviousValue = [Net Earnings PW]    -- castigul din saptamana anterioara
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue ),                                -- daca saptamana asta nu am date, nu afisez nimic
+			        BLANK (),
+			        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )   -- cu cat a crescut castigul fata de saptamana anterioara
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8d836db9-4acf-4885-ab63-3a80f01e8b19
+
+	measure 'Net per Online Hour PW' =
+			
+			IF (
+			    ISBLANK ( [Net per Online Hour] ),                                     -- daca in perioada curenta nu am date, nu afisez nimic
+			    BLANK (),
+			    CALCULATE ( [Net per Online Hour], DATEADD ( DimDate[Date], -7, DAY ) ) -- eficienta din saptamana anterioara
+			)
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: ea476111-df6e-4d89-a9fc-eef496c3ddfd
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Online Hour WoW %' =
+			
+			VAR CurrentValue = [Net per Online Hour]
+			VAR PreviousValue = [Net per Online Hour PW]
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue ),                                -- daca saptamana asta nu am date, nu afisez nimic
+			        BLANK (),
+			        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )   -- cu cat s-a schimbat eficienta fata de saptamana anterioara
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1d7ec6a5-82de-4401-9a8c-968ac9226db1
+
+	measure 'Campaign Bonus' =
+			
+			SUM ( FactCampaigns[BonusAmount] )   -- adun bonusurile primite din campanii
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: b2fd7294-cc22-4c36-9caf-ae27db2ae025
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Total Earnings' =
+			
+			[Net Earnings] + [Campaign Bonus]   -- castigul real: banii din curse + bonusurile din campanii
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: 93738b06-5de1-4dab-87e7-e901a0e4908b
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Bonus Share %' =
+			
+			DIVIDE (
+			    [Campaign Bonus] + 0,   -- +0: in lunile fara bonus arat 0%, nu gol
+			    [Total Earnings]        -- impart la tot ce am castigat
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8fd3fb01-b68a-4b6a-9663-3530d90fa69e
+
+	measure 'Total per Online Hour' =
+			
+			DIVIDE ( [Total Earnings], [Online Hours] )   -- cati lei castig real pe ora online, cu tot cu bonusuri
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 385afbb9-9aaa-441e-98c3-e0099fced80e
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net Earnings 7D Avg' =
+			
+			VAR CurrentDate   = MAX ( DimDate[Date] )                                       -- ziua pe care calculez (ultima zi vizibila)
+			VAR FirstDataDate = CALCULATE ( MIN ( FactTrips[TripDate] ), REMOVEFILTERS () )   -- prima zi cu curse din tot modelul
+			VAR LastDataDate  = CALCULATE ( MAX ( FactTrips[TripDate] ), REMOVEFILTERS () )   -- ultima zi cu curse din tot modelul
+			VAR Last7Days =
+			    CALCULATE (
+			        [Net Earnings],                                           -- reutilizez castigul net...
+			        DATESINPERIOD ( DimDate[Date], CurrentDate, -7, DAY )     -- ...pe ziua curenta si cele 6 zile dinainte
+			    )
+			RETURN
+			    IF (
+			        CurrentDate - 6 < FirstDataDate || CurrentDate > LastDataDate,   -- daca fereastra iese din perioada cu date...
+			        BLANK (),                                                        -- ...nu afisez nimic
+			        DIVIDE ( Last7Days + 0, 7 )                                      -- altfel impart la 7 zile calendaristice; +0 = zilele libere conteaza ca 0
+			    )
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: ce5843c3-11a0-437b-acae-3fb3178e1ab2
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Total Earnings PM' =
+			
+			IF (
+			    ISBLANK ( [Total Earnings] ),                                         -- daca in perioada curenta nu am date, nu afisez nimic
+			    BLANK (),
+			    CALCULATE ( [Total Earnings], DATEADD ( DimDate[Date], -1, MONTH ) )  -- castigul real din luna anterioara
+			)
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: 33cc603f-f00a-4973-9a8c-c90d0bccf4db
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Total Earnings MoM %' =
+			
+			VAR CurrentValue = [Total Earnings]        -- castigul real din perioada curenta
+			VAR PreviousValue = [Total Earnings PM]    -- castigul real din luna anterioara
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        BLANK (),
+			        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )   -- cu cat a crescut castigul real fata de luna anterioara
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bf97f834-b11b-4fe9-915d-2e9445119546
+
+	measure 'Total Earnings PW' =
+			
+			IF (
+			    ISBLANK ( [Total Earnings] ),                                       -- daca in perioada curenta nu am date, nu afisez nimic
+			    BLANK (),
+			    CALCULATE ( [Total Earnings], DATEADD ( DimDate[Date], -7, DAY ) )  -- castigul real din saptamana anterioara
+			)
+		formatString: #,0\ "lei";-#,0\ "lei";#,0\ "lei"
+		lineageTag: 1e94ada8-83f6-496a-b854-c4f766097b24
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Total Earnings WoW %' =
+			
+			VAR CurrentValue = [Total Earnings]        -- castigul real din saptamana curenta
+			VAR PreviousValue = [Total Earnings PW]    -- castigul real din saptamana anterioara
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentValue ),
+			        BLANK (),
+			        DIVIDE ( CurrentValue - PreviousValue, PreviousValue )   -- cu cat a crescut castigul real fata de saptamana anterioara
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d8e53dfc-3dc1-433f-b311-bd1039bf04f4
+
+	measure 'Total Earnings 7D Avg' =
+			
+			VAR CurrentDate   = MAX ( DimDate[Date] )                                       -- ziua pe care calculez
+			VAR FirstDataDate = CALCULATE ( MIN ( FactTrips[TripDate] ), REMOVEFILTERS () )   -- prima zi cu curse din tot modelul
+			VAR LastDataDate  = CALCULATE ( MAX ( FactTrips[TripDate] ), REMOVEFILTERS () )   -- ultima zi cu curse din tot modelul
+			VAR Last7Days =
+			    CALCULATE (
+			        [Total Earnings],                                         -- reutilizez castigul real (curse + bonusuri)...
+			        DATESINPERIOD ( DimDate[Date], CurrentDate, -7, DAY )     -- ...pe ziua curenta si cele 6 zile dinainte
+			    )
+			RETURN
+			    IF (
+			        CurrentDate - 6 < FirstDataDate || CurrentDate > LastDataDate,   -- daca fereastra iese din perioada cu curse, nu afisez nimic
+			        BLANK (),
+			        DIVIDE ( Last7Days + 0, 7 )                                      -- impart la 7 zile calendaristice, cu tot cu zilele libere
+			    )
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 4af3f038-c755-4951-bb2b-e3ebc87bd4d7
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
 	partition _Measures = m
 		mode: import
 		source =

@@ -131,6 +131,17 @@ table DimDate
 
 		annotation SummarizationSetBy = Automatic
 
+	column WeekStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 71387ed7-33cb-451e-96c7-e48a8ea5b68e
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition DimDate = m
 		mode: import
 		source = ```
@@ -167,9 +178,11 @@ table DimDate
 				    #"Added DayOfWeekShort" = Table.AddColumn(#"Added DayOfWeekName", "DayOfWeekShort", each Date.ToText([Date], "ddd", "ro-RO"), type text),
 				    
 				    // 8. Marcaj Weekend (TRUE pentru Sâmbătă și Duminică)
-				    #"Added IsWeekend" = Table.AddColumn(#"Added DayOfWeekShort", "IsWeekend", each if [DayOfWeekNumber] >= 6 then true else false, type logical)
+				    #"Added IsWeekend" = Table.AddColumn(#"Added DayOfWeekShort", "IsWeekend", each if [DayOfWeekNumber] >= 6 then true else false, type logical),
+				    #"Added WeekStart" = Table.AddColumn(#"Added IsWeekend", "WeekStart", each Date.StartOfWeek([Date], Day.Monday)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added WeekStart",{{"WeekStart", type date}})
 				in
-				    #"Added IsWeekend"
+				    #"Changed Type1"
 				```
 
 	annotation PBI_NavigationStepName = Navigation
