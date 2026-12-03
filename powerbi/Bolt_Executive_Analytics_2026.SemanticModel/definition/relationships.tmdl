@@ -6,3 +6,11 @@ relationship 2a74aae7-148a-ca0c-b313-7179d93e8631
 	fromColumn: FactTrips.TripHour
 	toColumn: DimTime.Hour
 
+relationship c41e5dc8-f354-63d2-69a6-cfae920da9cb
+	fromColumn: FactStateLogs.StateDate
+	toColumn: DimDate.Date
+
+relationship 4760bf2e-3640-3e08-f6ca-f3e17fe2ccbd
+	fromColumn: FactStateLogs.StateHour
+	toColumn: DimTime.Hour
+

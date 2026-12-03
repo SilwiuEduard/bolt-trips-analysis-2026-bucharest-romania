@@ -238,6 +238,73 @@ table _Measures
 
 		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
 
+	measure 'Online Hours' =
+			
+			[Waiting Hours] + [Order Hours] + [Busy Hours]   -- adun timpul in care asteptam, aveam comanda sau eram pe o pauza reala
+		formatString: #,0.0
+		lineageTag: e0db3474-24de-4e32-a25f-27649d75173c
+
+	measure 'Waiting Hours' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( FactStateLogs[secunde_in_stare] ),
+			        FactStateLogs[state] = "waiting_orders"   -- doar timpul in care am asteptat comenzi
+			    ),
+			    3600
+			)
+		formatString: #,0.0
+		lineageTag: e7b09f8b-ee2b-4b49-bcec-644d920c837f
+
+	measure 'Order Hours' =
+			
+			DIVIDE (                                          -- 3) impart rezultatul la 3600 ca sa trec din secunde in ore
+			    CALCULATE (                                   -- 2) schimb filtrele inainte sa calculez
+			        SUM ( FactStateLogs[secunde_in_stare] ),  -- 1) adun secundele din toate randurile vizibile
+			        FactStateLogs[state] = "has_order"        --    ...dar pastrez doar randurile cu starea "has_order"
+			    ),
+			    3600                                          -- o ora = 3600 de secunde
+			)
+		formatString: #,0.0
+		lineageTag: 5ed43e0f-e75b-4f8a-a05c-3908147e6a1f
+
+	measure 'Utilization %' =
+			
+			DIVIDE ( [Order Hours], [Online Hours] )   -- ce parte din timpul online am avut comanda
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ec74e75f-9a16-48ee-8ac9-d95180267d48
+
+	measure 'Net per Online Hour' =
+			
+			DIVIDE ( [Net Earnings], [Online Hours] )   -- tot ce am castigat, impartit la toate orele in care am fost conectat
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 62b58a87-42f5-4fd9-baa5-e7c2c91723b6
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Net per Online Minute' =
+			
+			DIVIDE ( [Net Earnings], [Online Hours] * 60 )   -- transform orele in minute: lei pe minut online
+		formatString: #,0.00\ "lei";-#,0.00\ "lei";#,0.00\ "lei"
+		lineageTag: 76f41364-ea2d-4807-838e-df24d0c6e434
+
+		annotation PBI_FormatHint = {"currencyCulture":"ro-RO"}
+
+	measure 'Busy Hours' =
+			
+			VAR MaxPauseSeconds = 3600   -- o pauza mai lunga de o ora inseamna ca am uitat aplicatia pe pauza
+			RETURN
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( FactStateLogs[secunde_in_stare] ),             -- adun secundele de pauza...
+			            FactStateLogs[state] = "busy",                       -- ...doar din starea busy
+			            FactStateLogs[secunde_in_stare] < MaxPauseSeconds    -- ...si scot pauzele uitate, de peste o ora
+			        ),
+			        3600                                                     -- si le transform in ore
+			    )
+		formatString: #,0.0
+		lineageTag: 6cd5595d-72ca-4ba2-8681-8daf85037d9b
+
 	partition _Measures = m
 		mode: import
 		source =

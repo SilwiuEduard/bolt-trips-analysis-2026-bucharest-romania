@@ -1,0 +1,129 @@
+table FactStateLogs
+	lineageTag: 91848630-1247-4d3a-b83f-e6c460df7040
+
+	column state
+		dataType: string
+		lineageTag: d9b8a309-96c9-47b9-8354-75cb8d584e52
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e17b529f-1b50-4f07-a888-c043e146684c
+		summarizeBy: none
+		sourceColumn: created_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column secunde_in_stare
+		dataType: int64
+		formatString: 0
+		lineageTag: 670f98af-2569-45c4-acd5-7c35b744b503
+		summarizeBy: sum
+		sourceColumn: secunde_in_stare
+
+		annotation SummarizationSetBy = User
+
+	column active_order_order_reference
+		dataType: string
+		lineageTag: 5076e69b-5166-45bb-a8cc-aaf8348bbf3b
+		summarizeBy: none
+		sourceColumn: active_order_order_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: fd5b248a-d8cf-4617-981b-b4da612d4938
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lng
+		dataType: double
+		lineageTag: 1e7be51f-3f6a-44db-a2bb-685094306ed5
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StateDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 59b01f42-5277-4159-a3e9-102463180ed4
+		summarizeBy: none
+		sourceColumn: StateDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StateHour
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ab4e582-189a-4128-9ea5-3db855be6e55
+		summarizeBy: none
+		sourceColumn: StateHour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactStateLogs = m
+		mode: import
+		source =
+				let
+				    // ma conectez la contul Azure Storage si intru in containerul silver
+				    Source = AzureStorage.Blobs("bolttrips"),
+				    silver = Source{[Name = "silver"]}[Data],
+				
+				    // iau TOATE fisierele care incep cu "silver_state_logs_"; BigQuery poate imparti exportul in mai multe fisiere
+				    StateLogsFiles = Table.SelectRows(silver, each Text.StartsWith([Name], "silver_state_logs_")),
+				
+				    // citesc fiecare CSV (UTF-8, separator virgula), folosesc primul rand ca header si le lipesc intr-un singur tabel
+				    Combined = Table.Combine(
+				        List.Transform(
+				            StateLogsFiles[Content],
+				            each Table.PromoteHeaders(
+				                Csv.Document(_, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				                [PromoteAllScalars = true]))),
+				
+				    // pastrez doar coloanele de care am nevoie
+				    #"Removed Other Columns" = Table.SelectColumns(Combined,
+				        {"state", "created_datetime", "secunde_in_stare", "active_order_order_reference", "lat", "lng"}),
+				
+				    // setez tipurile de date; "en-US" ca sa citesc corect punctul zecimal la lat / lng
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns", {
+				        {"state", type text},
+				        {"created_datetime", type datetime},
+				        {"secunde_in_stare", Int64.Type},
+				        {"active_order_order_reference", type text},
+				        {"lat", type number},
+				        {"lng", type number}}, "en-US"),
+				
+				    // cheia de data pentru relatia cu DimDate (ziua in care a inceput starea)
+				    #"Added StateDate" = Table.AddColumn(#"Changed Type", "StateDate", each DateTime.Date([created_datetime]), type date),
+				
+				    // cheia de ora (0-23) pentru relatia cu DimTime (ora in care a inceput starea)
+				    #"Added StateHour" = Table.AddColumn(#"Added StateDate", "StateHour", each Time.Hour([created_datetime]), Int64.Type)
+				in
+				    #"Added StateHour"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
