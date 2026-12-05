@@ -3,10 +3,13 @@ table FactCampaigns
 
 	column CampaignDate
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 3a4af67a-ce36-4deb-8959-345816788b06
 		summarizeBy: none
 		sourceColumn: CampaignDate
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -22,9 +25,12 @@ table FactCampaigns
 
 	column BonusAmount
 		dataType: double
+		isHidden
 		lineageTag: ca6f05df-e20a-4708-bcaf-fce7bfd84cd9
 		summarizeBy: sum
 		sourceColumn: BonusAmount
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

@@ -11,27 +11,36 @@ table FactStateLogs
 
 	column created_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: e17b529f-1b50-4f07-a888-c043e146684c
 		summarizeBy: none
 		sourceColumn: created_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column secunde_in_stare
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 670f98af-2569-45c4-acd5-7c35b744b503
 		summarizeBy: sum
 		sourceColumn: secunde_in_stare
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = User
 
 	column active_order_order_reference
 		dataType: string
+		isHidden
 		lineageTag: 5076e69b-5166-45bb-a8cc-aaf8348bbf3b
 		summarizeBy: none
 		sourceColumn: active_order_order_reference
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

@@ -247,9 +247,19 @@ in
 - Valori la 03.12.2026 (feb - nov): Net 74.361 lei + Bonus 6.229 lei = **Total 80.590 lei**, Bonus Share 7,7%, **68,48 lei/oră online** real (față de 63,19 fără bonus). Reconciliat cu fleet.bolt.eu: diferență +102 lei (0,13%), vezi L11.
 - **Insight pentru Pasul 3:** martie are 21,1% din venit din bonusuri (bonusuri de bun venit). Fără bonus, eficiența crește de la 50,46 la 71,69 lei/oră online (martie → noiembrie, +42%); cu bonus, de la 63,96 la 78,95 (+23%). Progresul ca șofer se vede pe Net; venitul real pe Total.
 
+#### 2G ✅ Organizare
+
+- **Display folders** (54 de măsuri, în ordinea poveștii, nu alfabetic): `01 Volume & Acceptance`, `02 Revenue`, `03 Campaigns`, `04 Distance & Time`, `05 Trip Efficiency`, `06 Online Time`, `07 Time Intelligence\Net Earnings`, `\Net per Online Hour`, `\Total Earnings`. O măsură stă în folderul după **ce calculează**, nu după tabelul din care vin datele (ex. `[Total per Online Hour]` e în `06 Online Time`, lângă `[Net per Online Hour]`).
+- **Descrieri** în engleză pe toate măsurile (tooltip în Data pane): ce măsoară, pe ce date / cu ce filtru, unitatea. În TMDL o descriere e linia `///` de deasupra măsurii; fișierele TMDL se editează doar cu Power BI închis.
+- **Coloane ascunse** în tabelele de fapte: tot ce e acoperit de o măsură (km, secunde, prețuri, `lei_per_*`, `BonusAmount`) sau de o dimensiune (timestamp-urile, cheile de dată / oră), plus coloanele de sortare din `DimDate`. Rămân vizibile doar coloanele după care se filtrează sau se grupează (ex. `order_status`, `payment_method`, `state`, `lat` / `lng`).
+- **Discourage implicit measures = On:** o coloană numerică trasă într-un vizual nu mai poate fi sumată automat (apare doar ca listă de valori), deci orice cifră din raport vine dintr-o măsură explicită, cu format și descriere.
+- **Calculation Groups:** discutate și amânate. Cele 14 măsuri explicite de comparație rămân (nume clare, folosibile direct în carduri KPI, deja verificate); un calculation group ar cere elementul din grup în fiecare vizual și format dinamic pentru procente.
+- **Măsuri noi pentru estimarea Bolt:** `[Predicted KM]` (km estimați la comandă, `finished`) și `[KM vs Predicted %]` (km reali **doar pe cursele care au estimare**, prin `NOT ISBLANK ( FactTrips[predicted_ride_distance_km] )`, față de km estimați). Pe aprilie - noiembrie: **-0,3%**. Fără filtrul de pereche ar fi ieșit +24,3% (km reali din feb - apr fără estimare).
+- **Insight pentru Pasul 3:** rutele reale trec de la +1,2% peste estimare (aprilie) la -1,5% sub estimare (noiembrie).
+
 #### Următoarele sub-pași
 
-- **2G Organizare:** display folders, descrieri pe măsuri, ascunderea coloanelor numerice din tabelele de fapte, _Discourage implicit measures_; de discutat **Calculation Groups** pentru comparațiile în timp (PM / MoM / PW / WoW se repetă acum pe 3 măsuri).
+- **Pasul 2 complet.** Urmează Pasul 3 (paginile raportului).
 
 ### Pasul 3: Raport & UX/UI (Storytelling Vizual)
 
@@ -276,3 +286,4 @@ Aproximări și puncte slabe asumate conștient. Fiecare are impactul estimat ș
 | L9  | **Campaniile / bonusurile Bolt** (ex. X curse într-un interval de timp → o sumă fixă) nu apar în API-ul de comenzi; câștigul net conține doar banii pe cursă, taxele de anulare și bacșișul.                              | `[Net Earnings]` și toate măsurile lei/km, lei/oră | Câștigul real și lei/oră sunt **subestimate** în săptămânile cu campanii.          | **Rezolvat parțial:** bonusurile sunt notate manual în `FactCampaigns` (secțiunea 2.3); rămâne riscul de eroare umană la introducere. |
 | L10 | Sursele au date până la zile diferite: cursele vin săptămânal (luni, pentru săptămâna trecută), bonusurile sunt notate manual până azi.                                                                                    | `[Total Earnings]`, `[Bonus Share %]`              | Perioada cea mai recentă e incompletă (ex. decembrie: 78 lei bonus, 0 curse, Bonus Share 100%). | Compararea doar a perioadelor încheiate; o dată „date complete până la” afișată în raport. |
 | L11 | Reconciliere cu fleet.bolt.eu (venit total pe luni, feb - nov): raportul are **80.512 lei**, Bolt **80.614 lei**, diferență **+102 lei (0,13%)**; pe lună între -6 și +48 lei.                                          | `[Total Earnings]`                                 | Neglijabil. Cauze probabile: ajustări / decontări care nu apar în API-ul de comenzi, atribuirea la lună (ora finalizării vs data plății). | Acceptat. Diferențele lunare se pot reverifica la fiecare lună încheiată. |
+| L12 | Estimarea de distanță de la Bolt (`predicted_ride_distance_km`) există doar de pe **08.04.2026, 19:27**; lipsește pe 583 din 3.242 de curse finalizate (toate din feb - mar, 99 din aprilie).                       | `[Predicted KM]`, `[KM vs Predicted %]`            | Comparația real vs estimat acoperă doar aprilie - noiembrie; totalul nu e pe tot anul. | Afișare „din 08.04.2026” lângă cifră în raport.                              |

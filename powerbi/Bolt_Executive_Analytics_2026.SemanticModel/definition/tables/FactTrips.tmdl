@@ -52,9 +52,12 @@ table FactTrips
 
 	column pickup_distance_km
 		dataType: double
+		isHidden
 		lineageTag: d5ef1371-3067-4f83-a7a8-c32af9c72f3c
 		summarizeBy: sum
 		sourceColumn: pickup_distance_km
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -62,9 +65,12 @@ table FactTrips
 
 	column ride_distance_km
 		dataType: double
+		isHidden
 		lineageTag: 59469a53-1b2d-4a9f-bbf0-bfc02475e601
 		summarizeBy: sum
 		sourceColumn: ride_distance_km
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -72,9 +78,12 @@ table FactTrips
 
 	column total_trip_distance_km
 		dataType: double
+		isHidden
 		lineageTag: 75ffc9c9-266a-4341-a88c-621bf869f9bc
 		summarizeBy: sum
 		sourceColumn: total_trip_distance_km
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -82,9 +91,12 @@ table FactTrips
 
 	column predicted_ride_distance_km
 		dataType: double
+		isHidden
 		lineageTag: c6cff013-7e05-4d20-a7c1-0da4ef8103b1
 		summarizeBy: sum
 		sourceColumn: predicted_ride_distance_km
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -92,9 +104,12 @@ table FactTrips
 
 	column dif_distance_vs_predicted
 		dataType: double
+		isHidden
 		lineageTag: 261e4362-41d8-4b78-9963-ced2c1504de5
 		summarizeBy: sum
 		sourceColumn: dif_distance_vs_predicted
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -102,36 +117,48 @@ table FactTrips
 
 	column pickup_duration_seconds
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 37329e0a-a628-46d8-a12f-2eed191b16b0
 		summarizeBy: sum
 		sourceColumn: pickup_duration_seconds
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column ride_duration_seconds
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 60e10998-61e2-4c18-aff4-256cd872ea5f
 		summarizeBy: sum
 		sourceColumn: ride_duration_seconds
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column total_trip_duration_seconds
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 0d9a6a7f-7dd4-4e89-af5e-75da97b2f51f
 		summarizeBy: sum
 		sourceColumn: total_trip_duration_seconds
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column lei_per_km_ride
 		dataType: double
+		isHidden
 		lineageTag: 6cb8c0e9-b28c-4620-8de6-eed9651231b8
 		summarizeBy: sum
 		sourceColumn: lei_per_km_ride
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -139,9 +166,12 @@ table FactTrips
 
 	column lei_per_km_total
 		dataType: double
+		isHidden
 		lineageTag: 32305822-d26e-4aaf-98b7-d06d72c4a14d
 		summarizeBy: sum
 		sourceColumn: lei_per_km_total
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -149,9 +179,12 @@ table FactTrips
 
 	column lei_per_min_ride
 		dataType: double
+		isHidden
 		lineageTag: 3d93eba2-14e2-466b-b278-8a363beeb8f3
 		summarizeBy: sum
 		sourceColumn: lei_per_min_ride
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -159,9 +192,12 @@ table FactTrips
 
 	column lei_per_min_total
 		dataType: double
+		isHidden
 		lineageTag: 8493688f-c033-4915-bc1e-e7c0c387de15
 		summarizeBy: sum
 		sourceColumn: lei_per_min_total
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -169,9 +205,12 @@ table FactTrips
 
 	column order_price_ride_price
 		dataType: double
+		isHidden
 		lineageTag: f9b12715-c6fd-4929-a00e-d1b96ef78d54
 		summarizeBy: sum
 		sourceColumn: order_price_ride_price
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -179,9 +218,12 @@ table FactTrips
 
 	column order_price_net_earnings
 		dataType: double
+		isHidden
 		lineageTag: 2fbf0648-354c-49dd-bbf6-8e718b93142d
 		summarizeBy: sum
 		sourceColumn: order_price_net_earnings
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -189,9 +231,12 @@ table FactTrips
 
 	column order_price_commission
 		dataType: double
+		isHidden
 		lineageTag: cbb52f56-8e42-4475-a566-fedbbc9d9289
 		summarizeBy: sum
 		sourceColumn: order_price_commission
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -199,9 +244,12 @@ table FactTrips
 
 	column order_price_booking_fee
 		dataType: double
+		isHidden
 		lineageTag: 861f9e29-c179-40ea-948c-325c304033d0
 		summarizeBy: sum
 		sourceColumn: order_price_booking_fee
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -209,9 +257,12 @@ table FactTrips
 
 	column order_price_cancellation_fee
 		dataType: double
+		isHidden
 		lineageTag: 75e7d5c5-7613-4bd1-975f-b16b30a41aec
 		summarizeBy: sum
 		sourceColumn: order_price_cancellation_fee
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -219,9 +270,12 @@ table FactTrips
 
 	column order_price_cash_discount
 		dataType: double
+		isHidden
 		lineageTag: 4c2b08c7-fd51-47e1-8812-e78902e4c6b3
 		summarizeBy: sum
 		sourceColumn: order_price_cash_discount
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -229,9 +283,12 @@ table FactTrips
 
 	column order_price_in_app_discount
 		dataType: double
+		isHidden
 		lineageTag: 8d1a7874-5fad-4a80-a72d-70f135c96671
 		summarizeBy: sum
 		sourceColumn: order_price_in_app_discount
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -239,9 +296,12 @@ table FactTrips
 
 	column order_price_tip
 		dataType: double
+		isHidden
 		lineageTag: e7e281c1-6255-4ed5-9402-7c3db3890852
 		summarizeBy: sum
 		sourceColumn: order_price_tip
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -249,9 +309,12 @@ table FactTrips
 
 	column order_price_toll_fee
 		dataType: double
+		isHidden
 		lineageTag: 3a48ae1a-e441-4a93-b2ee-80a092dc15d3
 		summarizeBy: sum
 		sourceColumn: order_price_toll_fee
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -283,82 +346,109 @@ table FactTrips
 
 	column order_created_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: c55e3d25-2228-4e41-9622-ca23fdf69099
 		summarizeBy: none
 		sourceColumn: order_created_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_accepted_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 9ed2a858-a601-4b35-b61e-d921418c1603
 		summarizeBy: none
 		sourceColumn: order_accepted_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_pickup_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: fda1d512-a0c9-4dd0-b24e-77618046222d
 		summarizeBy: none
 		sourceColumn: order_pickup_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_drop_off_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: add8a448-43b0-4b77-956c-b382f7bd41e7
 		summarizeBy: none
 		sourceColumn: order_drop_off_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_finished_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 47849c57-dd0e-4bcd-99d0-8cc87c86e544
 		summarizeBy: none
 		sourceColumn: order_finished_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_cancelled_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 18ca8608-07a8-4f97-a550-045d5a152048
 		summarizeBy: none
 		sourceColumn: order_cancelled_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_no_show_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: f53bb47d-2774-413f-86c7-5a8059f9bc16
 		summarizeBy: none
 		sourceColumn: order_no_show_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column payment_confirmed_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: b8f14161-e257-46c1-bc47-21322fe83e0b
 		summarizeBy: none
 		sourceColumn: payment_confirmed_datetime
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column ingestion_datetime
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: c86802d1-ba18-4601-9ce3-42b602122840
 		summarizeBy: none
 		sourceColumn: ingestion_datetime
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
