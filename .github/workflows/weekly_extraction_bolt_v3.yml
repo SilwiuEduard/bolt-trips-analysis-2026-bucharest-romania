@@ -96,15 +96,15 @@ jobs:
         run: |
           echo "Running DDL SQL at $(date -u)"
           echo "SQL content:"
-          cat sql/create_silver_orders.sql
+          cat sql/silver/create_silver_orders.sql
 
       - name: Create or Replace Silver Orders View
         run: |
-          bq query --use_legacy_sql=false < sql/create_silver_orders.sql
+          bq query --use_legacy_sql=false < sql/silver/create_silver_orders.sql
 
       - name: Create or Replace Silver State Logs View
         run: |
-          bq query --use_legacy_sql=false < sql/create_silver_state_logs.sql
+          bq query --use_legacy_sql=false < sql/silver/create_silver_state_logs.sql
 
       - name: Debug BigQuery SQL (Export)
         run: |
