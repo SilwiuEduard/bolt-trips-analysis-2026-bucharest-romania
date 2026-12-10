@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "272b4857754b57342c4a",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 398.57142857142861,
+    "width": 817.14285714285722,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "MonthName"
+                }
+              },
+              "queryRef": "DimDate.MonthName",
+              "nativeQueryRef": "MonthName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings",
+              "nativeQueryRef": "Net Earnings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Campaign Bonus"
+                }
+              },
+              "queryRef": "_Measures.Campaign Bonus",
+              "nativeQueryRef": "Campaign Bonus"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Earnings"
+                }
+              },
+              "queryRef": "_Measures.Total Earnings",
+              "nativeQueryRef": "Total Earnings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bonus Share %"
+                }
+              },
+              "queryRef": "_Measures.Bonus Share %",
+              "nativeQueryRef": "Bonus Share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour",
+              "nativeQueryRef": "Net per Online Hour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total per Online Hour"
+                }
+              },
+              "queryRef": "_Measures.Total per Online Hour",
+              "nativeQueryRef": "Total per Online Hour"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7220999e0447eff6cfa4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "MonthName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "681762b2baedc5079a09",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Net Earnings"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6ab73ff14829c6fbdaa7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Campaign Bonus"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0300e34061ca4e202f0e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Earnings"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3e4547bcf40ee2907cd8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Bonus Share %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7648ec8ea35e0e3459c9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Net per Online Hour"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6fd4d9aa7d15cb960882",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total per Online Hour"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

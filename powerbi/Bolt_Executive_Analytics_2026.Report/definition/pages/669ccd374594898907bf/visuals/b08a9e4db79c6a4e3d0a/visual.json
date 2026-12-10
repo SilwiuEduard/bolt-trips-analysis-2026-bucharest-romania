@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b08a9e4db79c6a4e3d0a",
+  "position": {
+    "x": 0,
+    "y": 395.71428571428572,
+    "z": 1,
+    "height": 394.28571428571433,
+    "width": 1152.8571428571429,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "WeekStart"
+                }
+              },
+              "queryRef": "DimDate.WeekStart",
+              "nativeQueryRef": "WeekStart"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings",
+              "nativeQueryRef": "Net Earnings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings PW"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings PW",
+              "nativeQueryRef": "Net Earnings PW"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings WoW %"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings WoW %",
+              "nativeQueryRef": "Net Earnings WoW %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour",
+              "nativeQueryRef": "Net per Online Hour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour PW"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour PW",
+              "nativeQueryRef": "Net per Online Hour PW"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour WoW %"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour WoW %",
+              "nativeQueryRef": "Net per Online Hour WoW %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

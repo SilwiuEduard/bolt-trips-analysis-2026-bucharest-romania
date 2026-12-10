@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "91552dad5a159c35f7f5",
+  "position": {
+    "x": 94,
+    "y": 202,
+    "z": 0,
+    "height": 356,
+    "width": 682,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "MonthName"
+                }
+              },
+              "queryRef": "DimDate.MonthName",
+              "nativeQueryRef": "MonthName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ride KM"
+                }
+              },
+              "queryRef": "_Measures.Ride KM",
+              "nativeQueryRef": "Ride KM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pickup KM"
+                }
+              },
+              "queryRef": "_Measures.Pickup KM",
+              "nativeQueryRef": "Pickup KM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total KM"
+                }
+              },
+              "queryRef": "_Measures.Total KM",
+              "nativeQueryRef": "Total KM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ride Hours"
+                }
+              },
+              "queryRef": "_Measures.Ride Hours",
+              "nativeQueryRef": "Ride Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Trip Hours"
+                }
+              },
+              "queryRef": "_Measures.Total Trip Hours",
+              "nativeQueryRef": "Total Trip Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Pickup Minutes"
+                }
+              },
+              "queryRef": "_Measures.Avg Pickup Minutes",
+              "nativeQueryRef": "Avg Pickup Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

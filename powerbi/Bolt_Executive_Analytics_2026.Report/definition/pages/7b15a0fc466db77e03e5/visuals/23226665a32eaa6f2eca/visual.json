@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "23226665a32eaa6f2eca",
+  "position": {
+    "x": 147.14285714285714,
+    "y": 274.28571428571428,
+    "z": 0,
+    "height": 145.71428571428572,
+    "width": 1228.5714285714287,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Trip Net Earnings"
+                }
+              },
+              "queryRef": "_Measures.Trip Net Earnings",
+              "nativeQueryRef": "Trip Net Earnings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Total KM"
+                }
+              },
+              "queryRef": "_Measures.Net per Total KM",
+              "nativeQueryRef": "Net per Total KM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Ride KM"
+                }
+              },
+              "queryRef": "_Measures.Net per Ride KM",
+              "nativeQueryRef": "Net per Ride KM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Total Hour"
+                }
+              },
+              "queryRef": "_Measures.Net per Total Hour",
+              "nativeQueryRef": "Net per Total Hour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Ride Hour"
+                }
+              },
+              "queryRef": "_Measures.Net per Ride Hour",
+              "nativeQueryRef": "Net per Ride Hour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Total Minute"
+                }
+              },
+              "queryRef": "_Measures.Net per Total Minute",
+              "nativeQueryRef": "Net per Total Minute"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Ride Minute"
+                }
+              },
+              "queryRef": "_Measures.Net per Ride Minute",
+              "nativeQueryRef": "Net per Ride Minute"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pickup KM Share %"
+                }
+              },
+              "queryRef": "_Measures.Pickup KM Share %",
+              "nativeQueryRef": "Pickup KM Share %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

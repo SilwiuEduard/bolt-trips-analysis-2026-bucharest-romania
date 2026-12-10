@@ -1,0 +1,1092 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "344eab62e428f25d8ea5",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 1004.3605734661834,
+    "width": 1848.2398344754722,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_reference"
+                }
+              },
+              "queryRef": "FactTrips.order_reference",
+              "nativeQueryRef": "order_reference"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_status"
+                }
+              },
+              "queryRef": "FactTrips.order_status",
+              "nativeQueryRef": "order_status",
+              "hidden": true,
+              "displayName": "Count of order_status_Base"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "category_info_name"
+                }
+              },
+              "queryRef": "FactTrips.category_info_name",
+              "nativeQueryRef": "category_info_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "dif_distance_vs_predicted"
+                }
+              },
+              "queryRef": "Sum(FactTrips.dif_distance_vs_predicted)",
+              "nativeQueryRef": "dif_distance_vs_predicted"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "driver_cancelled_reason"
+                }
+              },
+              "queryRef": "FactTrips.driver_cancelled_reason",
+              "nativeQueryRef": "driver_cancelled_reason"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "ingestion_datetime"
+                }
+              },
+              "queryRef": "FactTrips.ingestion_datetime",
+              "nativeQueryRef": "ingestion_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "is_optional"
+                }
+              },
+              "queryRef": "FactTrips.is_optional",
+              "nativeQueryRef": "is_optional"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "lei_per_km_ride"
+                }
+              },
+              "queryRef": "Sum(FactTrips.lei_per_km_ride)",
+              "nativeQueryRef": "lei_per_km_ride"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "lei_per_km_total"
+                }
+              },
+              "queryRef": "Sum(FactTrips.lei_per_km_total)",
+              "nativeQueryRef": "lei_per_km_total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "lei_per_min_ride"
+                }
+              },
+              "queryRef": "Sum(FactTrips.lei_per_min_ride)",
+              "nativeQueryRef": "lei_per_min_ride"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "lei_per_min_total"
+                }
+              },
+              "queryRef": "Sum(FactTrips.lei_per_min_total)",
+              "nativeQueryRef": "lei_per_min_total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_accepted_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_accepted_datetime",
+              "nativeQueryRef": "order_accepted_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_cancelled_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_cancelled_datetime",
+              "nativeQueryRef": "order_cancelled_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_created_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_created_datetime",
+              "nativeQueryRef": "order_created_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_drop_off_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_drop_off_datetime",
+              "nativeQueryRef": "order_drop_off_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_finished_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_finished_datetime",
+              "nativeQueryRef": "order_finished_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_no_show_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_no_show_datetime",
+              "nativeQueryRef": "order_no_show_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_booking_fee"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_booking_fee)",
+              "nativeQueryRef": "order_price_booking_fee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_pickup_datetime"
+                }
+              },
+              "queryRef": "FactTrips.order_pickup_datetime",
+              "nativeQueryRef": "order_pickup_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_cancellation_fee"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_cancellation_fee)",
+              "nativeQueryRef": "order_price_cancellation_fee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_cash_discount"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_cash_discount)",
+              "nativeQueryRef": "order_price_cash_discount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_commission"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_commission)",
+              "nativeQueryRef": "order_price_commission"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_in_app_discount"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_in_app_discount)",
+              "nativeQueryRef": "order_price_in_app_discount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_net_earnings"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_net_earnings)",
+              "nativeQueryRef": "order_price_net_earnings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_ride_price"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_ride_price)",
+              "nativeQueryRef": "order_price_ride_price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_tip"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_tip)",
+              "nativeQueryRef": "order_price_tip"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "order_price_toll_fee"
+                }
+              },
+              "queryRef": "Sum(FactTrips.order_price_toll_fee)",
+              "nativeQueryRef": "order_price_toll_fee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "payment_confirmed_datetime"
+                }
+              },
+              "queryRef": "FactTrips.payment_confirmed_datetime",
+              "nativeQueryRef": "payment_confirmed_datetime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "payment_method"
+                }
+              },
+              "queryRef": "FactTrips.payment_method",
+              "nativeQueryRef": "payment_method"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "pickup_distance_km"
+                }
+              },
+              "queryRef": "Sum(FactTrips.pickup_distance_km)",
+              "nativeQueryRef": "pickup_distance_km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "pickup_duration_seconds"
+                }
+              },
+              "queryRef": "Sum(FactTrips.pickup_duration_seconds)",
+              "nativeQueryRef": "pickup_duration_seconds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "predicted_ride_distance_km"
+                }
+              },
+              "queryRef": "Sum(FactTrips.predicted_ride_distance_km)",
+              "nativeQueryRef": "predicted_ride_distance_km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "price_review_reason"
+                }
+              },
+              "queryRef": "FactTrips.price_review_reason",
+              "nativeQueryRef": "price_review_reason"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "ride_distance_km"
+                }
+              },
+              "queryRef": "Sum(FactTrips.ride_distance_km)",
+              "nativeQueryRef": "ride_distance_km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "ride_duration_seconds"
+                }
+              },
+              "queryRef": "Sum(FactTrips.ride_duration_seconds)",
+              "nativeQueryRef": "ride_duration_seconds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "total_trip_distance_km"
+                }
+              },
+              "queryRef": "Sum(FactTrips.total_trip_distance_km)",
+              "nativeQueryRef": "total_trip_distance_km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrips"
+                    }
+                  },
+                  "Property": "total_trip_duration_seconds"
+                }
+              },
+              "queryRef": "Sum(FactTrips.total_trip_duration_seconds)",
+              "nativeQueryRef": "total_trip_duration_seconds"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactTrips"
+                  }
+                },
+                "Property": "dif_distance_vs_predicted"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137.89655061369163D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactTrips.order_reference"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bb6e6bf409089a4a5f12",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "category_info_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3c428720057cfd145dfc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "dif_distance_vs_predicted"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "23ed9061ba756a4b9408",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "driver_cancelled_reason"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9d5a2b7d870f6236796e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "ingestion_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0bd599411cce9ef37ed8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "is_optional"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "83c5fb3cced41d933fe8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "lei_per_km_ride"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "785a59b4a4aa35b01170",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "lei_per_km_total"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "356b1b5562f945e6628b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "lei_per_min_ride"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a1e268e23774bcddc7be",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "lei_per_min_total"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "addb0e7e204d6ab1cf17",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_accepted_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cc46246e06899810aa3b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_cancelled_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "63c9326918a9be4d4b9e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_created_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1f02cb117bccd7101a62",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_drop_off_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ea6719be7d3051829b3d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_finished_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d19c704f733b1b3c7e80",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_no_show_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c795362b37391566d7ea",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_booking_fee"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a0de26fa46c480a48a6f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_pickup_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c490e6440a382acfb929",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_cancellation_fee"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d95159a7599a4de621d8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_cash_discount"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "57946a537925af03c169",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_commission"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dc39c3a7e25e5f23f3a4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_in_app_discount"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a61f30f8ddfb2998ab05",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_net_earnings"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b31a7ea1965b01cdc722",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_ride_price"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1d1c1927657051bc5dc4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_tip"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "61717a87045119217bc3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_price_toll_fee"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "09419ddcbd66b25ecdf9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "order_reference"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "970213e977237979ae94",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "payment_confirmed_datetime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e4d6ef5b13d7510913ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "payment_method"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3ddf8521257771572861",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "pickup_distance_km"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2cbdb124359989cc8ef4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "pickup_duration_seconds"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "354a11e0a8281203e345",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "predicted_ride_distance_km"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3af5419f0976ee075daf",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "price_review_reason"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "10ca20549e4c6dd5fdc0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "ride_distance_km"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e2c7230825673016841c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "ride_duration_seconds"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9ba7ac6dfd0ffca60dc7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "total_trip_distance_km"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "428dde16c123c0dd1406",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrips"
+              }
+            },
+            "Property": "total_trip_duration_seconds"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "22cda2e94d906df04b03",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 385.71428571428572,
+    "width": 1044.2857142857144,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "MonthName"
+                }
+              },
+              "queryRef": "DimDate.MonthName",
+              "nativeQueryRef": "MonthName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings",
+              "nativeQueryRef": "Net Earnings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings PM"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings PM",
+              "nativeQueryRef": "Net Earnings PM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Earnings MoM %"
+                }
+              },
+              "queryRef": "_Measures.Net Earnings MoM %",
+              "nativeQueryRef": "Net Earnings MoM %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour",
+              "nativeQueryRef": "Net per Online Hour"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour PM"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour PM",
+              "nativeQueryRef": "Net per Online Hour PM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net per Online Hour MoM %"
+                }
+              },
+              "queryRef": "_Measures.Net per Online Hour MoM %",
+              "nativeQueryRef": "Net per Online Hour MoM %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
