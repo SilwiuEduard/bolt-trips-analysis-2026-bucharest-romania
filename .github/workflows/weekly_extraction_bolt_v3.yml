@@ -121,6 +121,15 @@ jobs:
         run: |
           bq query --use_legacy_sql=false < sql/export_silver_state_logs.sql
 
+      # --- PASUL 6b: Snapshot saptamanal Silver (silver/history/, nu se suprascrie intre saptamani) ---
+      # Eticheta = saptamana ISO extrasa (saptamana trecuta), aceeasi ca la fisierele Bronze (ex: 2026_W50)
+      - name: Export Weekly Silver Snapshot to Azure Storage
+        run: |
+          WEEK=$(date -u -d '7 days ago' +%G_W%V)
+          echo "Silver snapshot week: $WEEK"
+          sed "s/__WEEK__/$WEEK/g" sql/export_silver_orders_history.sql | bq query --use_legacy_sql=false
+          sed "s/__WEEK__/$WEEK/g" sql/export_silver_state_logs_history.sql | bq query --use_legacy_sql=false
+
       # --- PASUL 7: Generare Rapoarte Analitice (Gold Layer) ---
       - name: Run Gold Layer Analytics
         run: |
